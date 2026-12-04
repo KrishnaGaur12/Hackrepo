@@ -143,7 +143,7 @@ class VinxaLibraryWidget(QWidget):
         title_row.setSpacing(8)
         self._title_lbl = QLabel("Select a session")
         self._title_lbl.setStyleSheet(
-            "font-family: 'EB Garamond', 'Georgia', serif; font-size: 18px; font-weight: 600; color: #1A1A1A;"
+            "font-family: 'Instrument Serif', 'Georgia', serif; font-size: 20px; font-weight: 500; color: #181816;"
         )
         title_row.addWidget(self._title_lbl, stretch=1)
 
@@ -151,9 +151,9 @@ class VinxaLibraryWidget(QWidget):
         self._rename_btn.clicked.connect(self._rename_current)
         self._delete_btn = QPushButton("Delete")
         self._delete_btn.setStyleSheet(
-            "QPushButton { background-color: #FFE4DE; color: #C43B1F; border: 1px solid rgba(255,108,76,0.3); border-radius: 12px; padding: 5px 12px; }"
-            "QPushButton:hover { background-color: #FFD2C8; }"
-            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; border: none; }"
+            "QPushButton { background-color: #FCEAE6; color: #C03D22; border: 1px solid #F2C6BC; border-radius: 12px; padding: 5px 12px; }"
+            "QPushButton:hover { background-color: #F8D6CE; }"
+            "QPushButton:disabled { background-color: #F4F1EA; color: #8C887F; border: 1px solid #E6E1D6; }"
         )
         self._delete_btn.clicked.connect(self._delete_current)
         title_row.addWidget(self._rename_btn)
@@ -161,7 +161,7 @@ class VinxaLibraryWidget(QWidget):
         right_lay.addLayout(title_row)
 
         self._meta_lbl = QLabel("")
-        self._meta_lbl.setStyleSheet("color: #6E6F6A; font-size: 11.5px;")
+        self._meta_lbl.setStyleSheet("font-family: 'JetBrains Mono', 'Consolas', monospace; color: #5E5B54; font-size: 11px;")
         right_lay.addWidget(self._meta_lbl)
 
         # Clean Actions Toolbar (Row 2: MOM, PDF, WhatsApp, Share QR, Copy, Export, CRM)
@@ -171,23 +171,23 @@ class VinxaLibraryWidget(QWidget):
         self._summary_btn.clicked.connect(self._generate_summary)
         self._pdf_btn = QPushButton("Export PDF…")
         self._pdf_btn.setStyleSheet(
-            "QPushButton { background-color: #D8CCF8; color: #1A1A1A; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
-            "QPushButton:hover { background-color: #E5DDFB; }"
-            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+            "QPushButton { background-color: #F2E7B8; color: #181816; font-weight: 600; border: 1px solid #262623; border-radius: 999px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #EAD996; }"
+            "QPushButton:disabled { background-color: #F4F1EA; color: #8C887F; border: 1px solid #E6E1D6; }"
         )
         self._pdf_btn.clicked.connect(self._export_pdf)
         self._wa_btn = QPushButton("WhatsApp…")
         self._wa_btn.setStyleSheet(
-            "QPushButton { background-color: #123524; color: #8EEB6B; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
-            "QPushButton:hover { background-color: #1B4D35; }"
-            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+            "QPushButton { background-color: #0F261C; color: #86C5A3; font-weight: 600; border: 1px solid #214536; border-radius: 999px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #163327; }"
+            "QPushButton:disabled { background-color: #F4F1EA; color: #8C887F; border: 1px solid #E6E1D6; }"
         )
         self._wa_btn.clicked.connect(self._send_to_whatsapp)
         self._qr_btn = QPushButton("Share QR…")
         self._qr_btn.setStyleSheet(
-            "QPushButton { background-color: #1E1F1D; color: #FAF8F4; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
-            "QPushButton:hover { background-color: #323430; }"
-            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+            "QPushButton { background-color: #111110; color: #F7F5F0; font-weight: 600; border: 1px solid #262623; border-radius: 999px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #262623; }"
+            "QPushButton:disabled { background-color: #F4F1EA; color: #8C887F; border: 1px solid #E6E1D6; }"
         )
         self._qr_btn.clicked.connect(self._share_qr)
         self._copy_btn = QPushButton("Copy")
@@ -401,15 +401,15 @@ class VinxaLibraryWidget(QWidget):
         for seg in session.get("segments", []):
             is_you = seg["speaker"] == "you"
             spk = "You" if is_you else "Remote"
-            spk_color = "#123524" if is_you else "#0F766E"
+            spk_color = "#0F261C" if is_you else "#D9532F"
             ts = _fmt_ms(seg["t_start_ms"])
             txt = escape(seg["text"])
             html_rows.append(
-                f"<div style='margin-bottom:7px;line-height:1.45;'>"
-                f"<a href='seek:{seg['t_start_ms']}' style='color:#FF6C4C;font-family:Consolas,monospace;"
-                f"font-weight:bold;text-decoration:none;'>[{ts}]</a> "
+                f"<div style='margin-bottom:7px;line-height:1.5;'>"
+                f"<a href='seek:{seg['t_start_ms']}' style='color:#D9532F;font-family:\"JetBrains Mono\",Consolas,monospace;"
+                f"font-weight:600;text-decoration:none;'>[{ts}]</a> "
                 f"<b style='color:{spk_color};'>{spk}:</b> "
-                f"<span style='color:#1A1A1A;'>{txt}</span>"
+                f"<span style='color:#181816;'>{txt}</span>"
                 f"</div>"
             )
         self._segments_view.setHtml(

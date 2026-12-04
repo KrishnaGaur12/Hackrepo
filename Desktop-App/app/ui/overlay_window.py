@@ -147,32 +147,32 @@ class OverlayWindow(QWidget):
             """
             QWidget#OverlayRoot {
                 background-color: #FAF8F4;
-                border: 1px solid #1E1F1D;
-                border-radius: 16px;
-                color: #1A1A1A;
+                border: 1px solid #262623;
+                border-radius: 18px;
+                color: #181816;
             }
             QFrame#OverlayHeader {
-                background-color: #1E1F1D;
-                border-top-left-radius: 15px;
-                border-top-right-radius: 15px;
-                border-bottom: 1px solid #2E302C;
+                background-color: #111110;
+                border-top-left-radius: 17px;
+                border-top-right-radius: 17px;
+                border-bottom: 1px solid #262623;
             }
             QPushButton {
-                background-color: #2E302C;
-                color: #FAF8F4;
+                background-color: #262623;
+                color: #F7F5F0;
                 border: none;
                 border-radius: 8px;
                 padding: 3px 7px;
                 font-size: 11px;
             }
-            QPushButton:hover { background-color: #3E403B; }
+            QPushButton:hover { background-color: #3A3A35; }
             QProgressBar {
-                background-color: #2E302C;
+                background-color: #214536;
                 border: none;
                 border-radius: 3px;
                 max-height: 6px;
             }
-            QProgressBar::chunk { background-color: #8EEB6B; border-radius: 3px; }
+            QProgressBar::chunk { background-color: #86C5A3; border-radius: 3px; }
             """
         )
         root = QVBoxLayout(self)
@@ -201,7 +201,7 @@ class OverlayWindow(QWidget):
 
         self._offline_badge = QLabel("🔒 Offline")
         self._offline_badge.setStyleSheet(
-            "background: #123524; color: #8EEB6B; border-radius: 8px; "
+            "background: #0F261C; color: #86C5A3; border: 1px solid #214536; border-radius: 8px; "
             "padding: 2px 7px; font-size: 10px; font-weight: bold;"
         )
         h_lay.addWidget(self._offline_badge)
@@ -231,7 +231,7 @@ class OverlayWindow(QWidget):
 
         self._stop_btn = QPushButton("■")
         self._stop_btn.setToolTip("Stop & Save (Ctrl+Alt+S)")
-        self._stop_btn.setStyleSheet("QPushButton { background: #FF6C4C; color: #FFFFFF; font-weight: bold; }")
+        self._stop_btn.setStyleSheet("QPushButton { background: #F2E7B8; color: #181816; border: 1px solid #262623; font-weight: bold; }")
         self._stop_btn.clicked.connect(self.stop_requested)
         h_lay.addWidget(self._stop_btn)
 

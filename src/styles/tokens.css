@@ -1,95 +1,116 @@
-/* OnRecord Desktop — Luxury Editorial & Architectural Bento Tokens */
+/* VaartaNotes — Warm Editorial High-Craft Minimalist Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 :root {
-  /* Architectural Neutral & Warm Surfaces */
-  --bg-canvas-outer: #E6E1D6;
-  --bg-app: #FBF9F5;
-  --bg-surface: #E8E3D9;
+  /* Editorial Surfaces */
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #EFECE4;
+  --bg-rail: #111110;
+  --bg-forest: #0F261C;
+  --bg-forest-hover: #163327;
+  --bg-forest-active: #1A3B2D;
+
+  /* Existing Layout Aliases Mapped to Editorial Palette */
+  --bg-canvas-outer: #EFECE4;
+  --bg-app: #FAF8F4;
   --bg-elevated: #FFFFFF;
-  --bg-overlay: rgba(251, 249, 245, .94);
-  --bg-overlay-rgb: 251, 249, 245;
-  --bg-hover: rgba(20, 20, 19, .05);
-  --bg-active: rgba(20, 20, 19, .09);
-  --bg-badge: #E8E3D9;
-  --bg-scrim: rgba(20, 20, 19, .58);
+  --bg-overlay: rgba(250, 248, 244, .95);
+  --bg-overlay-rgb: 250, 248, 244;
+  --bg-hover: rgba(24, 24, 22, .05);
+  --bg-active: rgba(24, 24, 22, .09);
+  --bg-badge: #EFECE4;
+  --bg-scrim: rgba(17, 17, 16, .60);
   --bg-transparent: rgba(0, 0, 0, 0);
+  --bg-dark-forest: #0F261C;
+  --bg-dark-forest-hover: #163327;
+  --bg-dark-charcoal: #111110;
+  --bg-dark-charcoal-soft: rgba(17, 17, 16, .08);
 
-  /* Dark Spotlight Containers */
-  --bg-dark-forest: #0F291E;
-  --bg-dark-forest-hover: rgba(251, 249, 245, .09);
-  --bg-dark-charcoal: #141413;
-  --bg-dark-charcoal-soft: rgba(20, 20, 19, .08);
+  /* Editorial Accents */
+  --accent-orange: #D9532F;
+  --accent-yellow: #F2E7B8;
+  --accent-yellow-hover: #EAD996;
+  --accent-mint: #86C5A3;
+  --accent-amber: #D99B38;
+  --accent-blush-bg: #FCEAE6;
+  --accent-blush-text: #C03D22;
+  --accent-blush-border: #F2C6BC;
 
-  /* Crisp Borders */
-  --border-subtle: #D8D2C5;
-  --border-strong: #141413;
-  --border-on-dark: rgba(251, 249, 245, .18);
-
-  /* Gallery-Grade Premium Accents */
-  --cta-lavender: #EFE8B8;
-  --cta-lavender-hover: #E7DD9E;
-  --accent-coral: #D94E28;
-  --accent-coral-bg: rgba(217, 78, 40, .12);
-  --accent-coral-border: rgba(217, 78, 40, .42);
-  --accent-amber: #D48B29;
-  --accent-amber-bg: rgba(212, 139, 41, .16);
-  --accent-amber-border: rgba(212, 139, 41, .48);
-  --accent-mint: #93C9A3;
-  --accent-mint-bg: rgba(147, 201, 163, .18);
-  --accent-mint-border: rgba(147, 201, 163, .46);
-  --accent-lavender-bg: rgba(239, 232, 184, .42);
+  /* Legacy Accent Aliases */
+  --cta-lavender: #F2E7B8;
+  --cta-lavender-hover: #EAD996;
+  --accent-coral: #D9532F;
+  --accent-coral-bg: #FCEAE6;
+  --accent-coral-border: #F2C6BC;
+  --accent-amber-bg: rgba(217, 155, 56, .16);
+  --accent-amber-border: rgba(217, 155, 56, .48);
+  --accent-mint-bg: rgba(134, 197, 163, .18);
+  --accent-mint-border: rgba(134, 197, 163, .46);
+  --accent-lavender-bg: rgba(242, 231, 184, .45);
 
   /* Brand & Speakers */
-  --brand-gradient: linear-gradient(135deg, #0F291E 0%, #141413 100%);
-  --accent-blue: #0F291E;
-  --accent-blue-bg: rgba(15, 41, 30, .10);
-  --accent-blue-border: rgba(15, 41, 30, .35);
-  --accent-teal: #B83D1C;
-  --accent-teal-bg: rgba(217, 78, 40, .12);
-  --accent-teal-border: rgba(217, 78, 40, .38);
+  --brand-gradient: linear-gradient(135deg, #0F261C 0%, #111110 100%);
+  --accent-blue: #0F261C;
+  --accent-blue-bg: rgba(15, 38, 28, .10);
+  --accent-blue-border: rgba(15, 38, 28, .35);
+  --accent-teal: #D9532F;
+  --accent-teal-bg: #FCEAE6;
+  --accent-teal-border: #F2C6BC;
 
   /* Semantic States */
-  --state-rec: #D94E28;
-  --state-rec-text: #A83314;
-  --state-rec-bg: rgba(217, 78, 40, .14);
-  --state-rec-border: rgba(217, 78, 40, .45);
-  --state-paused: #9E6210;
-  --state-paused-bg: rgba(212, 139, 41, .18);
-  --state-paused-border: rgba(212, 139, 41, .50);
-  --state-success: #0F291E;
-  --state-success-bg: rgba(147, 201, 163, .28);
-  --state-success-border: rgba(15, 41, 30, .35);
-  --state-offline: #93C9A3;
-  --state-offline-text: #0F291E;
-  --state-offline-bg: rgba(147, 201, 163, .24);
-  --state-offline-border: rgba(15, 41, 30, .30);
+  --state-rec: #D9532F;
+  --state-rec-text: #C03D22;
+  --state-rec-bg: #FCEAE6;
+  --state-rec-border: #F2C6BC;
+  --state-paused: #D99B38;
+  --state-paused-bg: rgba(217, 155, 56, .18);
+  --state-paused-border: rgba(217, 155, 56, .50);
+  --state-success: #0F261C;
+  --state-success-bg: rgba(134, 197, 163, .28);
+  --state-success-border: rgba(15, 38, 28, .35);
+  --state-offline: #86C5A3;
+  --state-offline-text: #0F261C;
+  --state-offline-bg: rgba(134, 197, 163, .24);
+  --state-offline-border: rgba(15, 38, 28, .30);
 
-  /* Typography Colors */
-  --text-primary: #141413;
-  --text-secondary: #47443E;
-  --text-muted: #6E6A61;
-  --text-on-dark: #FBF9F5;
-  --text-on-dark-muted: #B6B3AA;
-  --text-on-brand: #141413;
+  /* Text */
+  --text-primary: #181816;
+  --text-secondary: #5E5B54;
+  --text-muted: #8C887F;
+  --text-on-dark: #F7F5F0;
+  --text-on-dark-muted: #9DB2A6;
+  --text-on-brand: #181816;
 
-  /* Highlights & Crisp Hairline Elevation */
-  --mark-bg: rgba(239, 232, 184, .65);
-  --mark-border: #141413;
-  --sweep-highlight: linear-gradient(90deg, rgba(239, 232, 184, .48) 0%, rgba(147, 201, 163, .22) 100%);
-  --glow-brand-soft: 0 2px 10px rgba(20, 20, 19, .08);
-  --shadow-tactile: 0 2px 6px rgba(20, 20, 19, .10);
-  --shadow-soft: 0 4px 16px rgba(20, 20, 19, .06);
-  --shadow-toast: 0 8px 28px rgba(20, 20, 19, .14);
+  /* Borders & Radii */
+  --border-light: #E6E1D6;
+  --border-dark-outline: #262623;
+  --border-forest: #214536;
+  --border-subtle: #E6E1D6;
+  --border-strong: #262623;
+  --border-on-dark: rgba(247, 245, 240, .18);
 
-  /* Radii */
-  --radius-card: 22px;
-  --radius-bento: 26px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-card: 18px;
+  --radius-bento: 22px;
   --radius-control: 12px;
-  --radius-pill: 999px;
+  --radius-pill: 9999px;
 
-  /* Typography Stacks */
-  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Figtree', 'Segoe UI Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+  /* Highlights & Elevation */
+  --mark-bg: rgba(242, 231, 184, .65);
+  --mark-border: #262623;
+  --sweep-highlight: linear-gradient(90deg, rgba(242, 231, 184, .48) 0%, rgba(134, 197, 163, .22) 100%);
+  --glow-brand-soft: 0 2px 10px rgba(17, 17, 16, .08);
+  --shadow-tactile: 0 2px 6px rgba(17, 17, 16, .10);
+  --shadow-soft: 0 4px 16px rgba(17, 17, 16, .06);
+  --shadow-toast: 0 8px 28px rgba(17, 17, 16, .14);
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
 
   /* Motion */
   --ease-standard: cubic-bezier(.2, .8, .2, 1);
@@ -101,12 +122,11 @@
 [data-high-contrast="true"] {
   --bg-canvas-outer: #DCD6C8;
   --bg-app: #FFFFFF;
-  --bg-surface: #EFECE4;
-  --bg-elevated: #FFFFFF;
-  --border-subtle: #141413;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #181816;
   --border-strong: #000000;
   --text-primary: #000000;
-  --text-secondary: #141413;
+  --text-secondary: #181816;
   --text-muted: #3A3833;
 }
 
