@@ -274,7 +274,7 @@ class VinxaLibraryWidget(QWidget):
         self._segments_view.setOpenLinks(False)
         self._segments_view.anchorClicked.connect(self._on_segment_anchor_clicked)
         self._segments_view.setStyleSheet(
-            "QTextBrowser { background-color: rgba(255, 255, 255, 0.78); border: 1px solid #E6E1D6; border-radius: 12px; padding: 8px; }"
+            "QTextBrowser { background-color: rgba(255, 255, 255, 0.62); border: 1px solid #E6E1D6; border-radius: 12px; padding: 8px; }"
         )
         self._ribbon_backdrop = TranscriptRibbonBackdrop()
         seg_stack.addWidget(self._ribbon_backdrop)

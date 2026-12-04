@@ -128,7 +128,7 @@ class MainWindow(QMainWindow):
         live_stack.setStackingMode(QStackedLayout.StackingMode.StackAll)
         self.live_transcript_box = QTextBrowser()
         self.live_transcript_box.setStyleSheet(
-            "QTextBrowser { font-size: 14px; padding: 10px; background-color: rgba(255, 255, 255, 0.78); border: 1px solid #E6E1D6; border-radius: 12px; }"
+            "QTextBrowser { font-size: 14px; padding: 10px; background-color: rgba(255, 255, 255, 0.62); border: 1px solid #E6E1D6; border-radius: 12px; }"
         )
         self.live_transcript_box.setHtml(
             "<p style='color:#5E5B54;'>Press <b>Ctrl+Alt+R</b> or click <b>Start</b> to see live transcription here and in the floating overlay.</p>"

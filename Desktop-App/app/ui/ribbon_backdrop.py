@@ -50,7 +50,7 @@ class TranscriptRibbonBackdrop(QWidget):
 
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setOpacity(0.28)  # Subtle background presence so foreground transcript stays crisp
+        p.setOpacity(0.68)  # Richer contrast for the animated ribbon behind transcripts
 
         mid_x = w * 0.5
 
@@ -91,7 +91,7 @@ class TranscriptRibbonBackdrop(QWidget):
             p.save()
             p.translate(x, y)
             p.rotate(angle)
-            p.setPen(QColor("#F7F5F0") if x >= mid_x else QColor("#8C887F"))
+            p.setPen(QColor("#F7F5F0") if x >= mid_x else QColor("#5E5B54"))
             p.drawText(QPointF(0, 4), ch)
             p.restore()
 
