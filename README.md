@@ -131,6 +131,33 @@ npm run dev:web      # starts the Vite React landing & interactive UI showcase
 
 ---
 
+## Project Structure
+
+```text
+├── Desktop-App/             # VaartaNotes Python + PyQt6 Desktop App
+│   ├── app/
+│   │   ├── addons/          # MOM generator, QR share, WhatsApp, Gnani Vachana, Meet Agent
+│   │   ├── audio/           # Dual-channel WASAPI/mic capture, VAD chunker, stereo WAV writer
+│   │   ├── db/              # SQLite + FTS5 schema & crash recovery
+│   │   ├── privacy/         # NetworkGuard & zero-overwrite deletion
+│   │   ├── transcription/   # Live faster-whisper STT worker & echo dedupe
+│   │   ├── ui/              # Main window, floating overlay, Library, PDF exporter, dialogs
+│   │   └── utils/           # Global hotkeys, config, platform & start-menu helpers
+│   ├── resources/           # Stylesheet (style.qss), VaartaNotes logo & .ico favicon
+│   ├── scripts/             # Demo seeder & offline network verification script
+│   ├── tests/               # pytest unit & integration suite
+│   └── main.py              # Desktop app entry point
+├── src/                     # React + Vite Landing & Interactive Web Showcase
+├── electron/                # Electron shell wrapper
+├── public/                  # Static web assets
+├── ss/                      # UI screenshots
+├── skills/                  # 01-PRD.md .. 09-STEP-BY-STEP-BUILD-GUIDE.md
+├── package.json             # Web / Electron scripts (npm run dev:web)
+└── README.md                # Project documentation & roadmap
+```
+
+---
+
 ## Docs & Privacy
 
 - **Privacy & Consent Note:** [`Desktop-App/docs/PRIVACY.md`](Desktop-App/docs/PRIVACY.md)
