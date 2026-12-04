@@ -138,49 +138,81 @@ class VinxaLibraryWidget(QWidget):
         right_lay = QVBoxLayout(right_box)
         right_lay.setContentsMargins(6, 0, 0, 0)
 
-        # Session header + actions
-        head_row = QHBoxLayout()
+        # Session header (Row 1: Title + Rename/Delete)
+        title_row = QHBoxLayout()
+        title_row.setSpacing(8)
         self._title_lbl = QLabel("Select a session")
-        self._title_lbl.setStyleSheet("font-size: 16px; font-weight: bold;")
-        head_row.addWidget(self._title_lbl, stretch=1)
+        self._title_lbl.setStyleSheet(
+            "font-family: 'EB Garamond', 'Georgia', serif; font-size: 18px; font-weight: 600; color: #1A1A1A;"
+        )
+        title_row.addWidget(self._title_lbl, stretch=1)
 
         self._rename_btn = QPushButton("Rename")
         self._rename_btn.clicked.connect(self._rename_current)
+        self._delete_btn = QPushButton("Delete")
+        self._delete_btn.setStyleSheet(
+            "QPushButton { background-color: #FFE4DE; color: #C43B1F; border: 1px solid rgba(255,108,76,0.3); border-radius: 12px; padding: 5px 12px; }"
+            "QPushButton:hover { background-color: #FFD2C8; }"
+            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; border: none; }"
+        )
+        self._delete_btn.clicked.connect(self._delete_current)
+        title_row.addWidget(self._rename_btn)
+        title_row.addWidget(self._delete_btn)
+        right_lay.addLayout(title_row)
+
+        self._meta_lbl = QLabel("")
+        self._meta_lbl.setStyleSheet("color: #6E6F6A; font-size: 11.5px;")
+        right_lay.addWidget(self._meta_lbl)
+
+        # Clean Actions Toolbar (Row 2: Summary, PDF, WhatsApp, Copy, Export, CRM)
+        actions_row = QHBoxLayout()
+        actions_row.setSpacing(6)
         self._summary_btn = QPushButton("Summary")
         self._summary_btn.clicked.connect(self._generate_summary)
-        self._crm_btn = QPushButton("Send to CRM…")
-        self._crm_btn.clicked.connect(self._send_to_crm)
+        self._pdf_btn = QPushButton("Export PDF…")
+        self._pdf_btn.setStyleSheet(
+            "QPushButton { background-color: #D8CCF8; color: #1A1A1A; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #E5DDFB; }"
+            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+        )
+        self._pdf_btn.clicked.connect(self._export_pdf)
+        self._wa_btn = QPushButton("WhatsApp…")
+        self._wa_btn.setStyleSheet(
+            "QPushButton { background-color: #123524; color: #8EEB6B; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #1B4D35; }"
+            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+        )
+        self._wa_btn.clicked.connect(self._send_to_whatsapp)
         self._copy_btn = QPushButton("Copy")
         self._copy_btn.clicked.connect(self._copy_transcript)
         self._export_btn = QPushButton("Export…")
         self._export_btn.clicked.connect(self._export_transcript)
-        self._pdf_btn = QPushButton("Export PDF…")
-        self._pdf_btn.setStyleSheet("background-color: #D8CCF8; color: #1A1A1A; font-weight: 600; border: none;")
-        self._pdf_btn.clicked.connect(self._export_pdf)
-        self._wa_btn = QPushButton("WhatsApp…")
-        self._wa_btn.setStyleSheet("background-color: #123524; color: #8EEB6B; font-weight: 600; border: none;")
-        self._wa_btn.clicked.connect(self._send_to_whatsapp)
-        self._delete_btn = QPushButton("Delete")
-        self._delete_btn.setStyleSheet("background-color: #FFE4DE; color: #C43B1F; border: 1px solid rgba(255,108,76,0.3);")
-        self._delete_btn.clicked.connect(self._delete_current)
+        self._crm_btn = QPushButton("Send to CRM…")
+        self._crm_btn.clicked.connect(self._send_to_crm)
 
         for b in (
             self._rename_btn,
+            self._delete_btn,
             self._summary_btn,
-            self._crm_btn,
-            self._copy_btn,
-            self._export_btn,
             self._pdf_btn,
             self._wa_btn,
-            self._delete_btn,
+            self._copy_btn,
+            self._export_btn,
+            self._crm_btn,
         ):
             b.setEnabled(False)
-            head_row.addWidget(b)
-        right_lay.addLayout(head_row)
 
-        self._meta_lbl = QLabel("")
-        self._meta_lbl.setStyleSheet("color: #a6adc8; font-size: 12px;")
-        right_lay.addWidget(self._meta_lbl)
+        for b in (
+            self._summary_btn,
+            self._pdf_btn,
+            self._wa_btn,
+            self._copy_btn,
+            self._export_btn,
+            self._crm_btn,
+        ):
+            actions_row.addWidget(b)
+        actions_row.addStretch()
+        right_lay.addLayout(actions_row)
 
         # Playback bar with Solo toggles
         play_row = QHBoxLayout()
@@ -253,6 +285,13 @@ class VinxaLibraryWidget(QWidget):
             item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, (s["id"], 0))
             self._list_widget.addItem(item)
+
+        if sessions and (
+            self._current_session_id is None
+            or not any(s["id"] == self._current_session_id for s in sessions)
+        ):
+            self._list_widget.setCurrentRow(0)
+            self.load_session(sessions[0]["id"])
 
     def _execute_search(self):
         q = self.search_input.text().strip()
