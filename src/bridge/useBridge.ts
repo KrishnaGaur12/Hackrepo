@@ -14,7 +14,7 @@ let singletonBridge: OnRecordBridge | null = null
 
 function resolveBridge(): { bridge: OnRecordBridge; source: 'electron' | 'mock' } {
   if (typeof window !== 'undefined') {
-    const injected = window.VaartaNotes ?? window.vinxa
+    const injected = window.onrecord ?? window.vinxa
     if (injected) {
       return { bridge: injected, source: 'electron' }
     }
