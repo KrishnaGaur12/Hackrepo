@@ -20,3 +20,7 @@ release/
 Desktop-App/.venv/
 Desktop-App/recordings/
 Desktop-App/vinxa_data/
+Desktop-App/build/
+Desktop-App/dist/
+Desktop-App/payload.zip
+Desktop-App/*.spec
