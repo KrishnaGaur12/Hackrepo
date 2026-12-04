@@ -4,9 +4,9 @@
 
 ### *"Every call, every app, one transcript."*
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1E1F1D?style=for-the-badge&logo=windows)](https://github.com/KrishnaGaur12/Hackrepo)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-123524?style=for-the-badge&logo=python&logoColor=8EEB6B)](https://github.com/KrishnaGaur12/Hackrepo)
-[![UI](https://img.shields.io/badge/UI-PyQt6-D8CCF8?style=for-the-badge&logo=qt&logoColor=1A1A1A)](https://github.com/KrishnaGaur12/Hackrepo)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1E1F1D?style=for-the-badge&logo=windows)](https://github.com/KrishnaGaur12/VelloeHack)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-123524?style=for-the-badge&logo=python&logoColor=8EEB6B)](https://github.com/KrishnaGaur12/VelloeHack)
+[![UI](https://img.shields.io/badge/UI-PyQt6-D8CCF8?style=for-the-badge&logo=qt&logoColor=1A1A1A)](https://github.com/KrishnaGaur12/VelloeHack)
 [![Offline](https://img.shields.io/badge/Offline%20Mode-100%25%20Local-8EEB6B?style=for-the-badge)](Desktop-App/docs/PRIVACY.md)
 [![License](https://img.shields.io/badge/License-MIT-F4F3EF?style=for-the-badge)](Desktop-App/LICENSE)
 
@@ -80,8 +80,8 @@ flowchart LR
 ## Quick Start (Windows 10/11)
 
 ```powershell
-git clone https://github.com/KrishnaGaur12/Hackrepo.git
-cd Hackrepo\Desktop-App
+git clone https://github.com/KrishnaGaur12/VelloeHack.git
+cd VelloeHack\Desktop-App
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install PyQt6 faster-whisper pyaudiowpatch sounddevice soundfile pycaw comtypes pywin32 psutil scipy numpy pytest qrcode pillow gnani-vachana
 .\.venv\Scripts\python.exe main.py
