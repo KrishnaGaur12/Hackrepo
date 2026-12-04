@@ -6,7 +6,8 @@
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1E1F1D?style=for-the-badge&logo=windows)](https://github.com/KrishnaGaur12/VelloeHack)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-123524?style=for-the-badge&logo=python&logoColor=8EEB6B)](https://github.com/KrishnaGaur12/VelloeHack)
-[![UI](https://img.shields.io/badge/UI-PyQt6-D8CCF8?style=for-the-badge&logo=qt&logoColor=1A1A1A)](https://github.com/KrishnaGaur12/VelloeHack)
+[![UI](https://img.shields.io/badge/UI-PyQt6%20%2B%20Electron-D8CCF8?style=for-the-badge&logo=qt&logoColor=1A1A1A)](https://github.com/KrishnaGaur12/VelloeHack)
+[![Web](https://img.shields.io/badge/Web-React%20%2B%20Vite-FAF8F4?style=for-the-badge&logo=react&logoColor=181816)](https://github.com/KrishnaGaur12/VelloeHack)
 [![Offline](https://img.shields.io/badge/Offline%20Mode-100%25%20Local-8EEB6B?style=for-the-badge)](Desktop-App/docs/PRIVACY.md)
 [![License](https://img.shields.io/badge/License-MIT-F4F3EF?style=for-the-badge)](Desktop-App/LICENSE)
 
@@ -49,6 +50,8 @@ Record any call on Zoom, Microsoft Teams, Google Meet, or any browser app with d
   - **Share QR…:** Spins up a local LAN server and generates a scannable QR code so participants on the same Wi-Fi/hotspot can read the transcript and download the summarized PDF.
 - **Privacy & Permanent Delete:** Non-hideable recording indicator (tray, overlay, taskbar), logged consent acknowledgements, and zero-overwrite (`fsync` + `unlink` + FTS5 `VACUUM`) deletion.
 - **Optional Cloud Add-On (Gnani Vachana):** Supports **Prisma v3.0** STT & **Evon v3.5** LLM summaries when Offline Mode is explicitly turned OFF.
+- **Editorial Workspace & Ambient UI:** Warm cream canvas (`#FAF8F4`), jet-black navigation rail (`#111110`) with live bottom audio pulse, deep forest-green session list (`#0F261C`), animated curved waveform transcript backdrop, startup splash loader, and matching editorial popups (`Overlay`, `Onboarding`, `Privacy & Consent`).
+- **One-Click Website Download:** Download the portable Windows build (`vaartanotes-desktop.exe`) directly from the web showcase at `/downloads/vaartanotes-desktop.exe`.
 
 ---
 
@@ -89,6 +92,12 @@ flowchart LR
 
 ## Quick Start (Windows 10/11)
 
+### Option 1: Direct Portable Download (Website / `.exe`)
+
+Download [`public/downloads/vaartanotes-desktop.exe`](public/downloads/vaartanotes-desktop.exe) directly from the website **Download → Download for Windows** menu (`/downloads/vaartanotes-desktop.exe`) and run it — no installer wizard required.
+
+### Option 2: Run the Python Desktop App from Source
+
 ```powershell
 git clone https://github.com/KrishnaGaur12/VelloeHack.git
 cd VelloeHack\Desktop-App
@@ -106,11 +115,15 @@ cd Desktop-App
 powershell -ExecutionPolicy Bypass -File scripts\verify-offline.ps1
 ```
 
-### Website / Interactive Web Showcase
+### Website, Electron App & Packaging
 
 ```powershell
 npm install
-npm run dev:web      # starts the Vite React landing & interactive UI showcase
+npm run dev:web      # starts the Vite React landing & interactive UI showcase (http://localhost:5173)
+npm run dev          # launches the Electron desktop app in dev mode
+npm run typecheck    # runs TypeScript checks for web & Electron main/preload
+npm run build:web    # builds static web showcase into dist-web/
+npm run build:exe    # builds portable release/vaartanotes-desktop.exe
 ```
 
 ---
@@ -151,18 +164,18 @@ npm run dev:web      # starts the Vite React landing & interactive UI showcase
 │   │   ├── db/              # SQLite + FTS5 schema & crash recovery
 │   │   ├── privacy/         # NetworkGuard & zero-overwrite deletion
 │   │   ├── transcription/   # Live faster-whisper STT worker & echo dedupe
-│   │   ├── ui/              # Main window, floating overlay, Library, PDF exporter, dialogs
+│   │   ├── ui/              # Main window, floating overlay, Library, PDF exporter, ribbon backdrop, dialogs
 │   │   └── utils/           # Global hotkeys, config, platform & start-menu helpers
 │   ├── resources/           # Stylesheet (style.qss), VaartaNotes logo & .ico favicon
 │   ├── scripts/             # Demo seeder & offline network verification script
 │   ├── tests/               # pytest unit & integration suite
 │   └── main.py              # Desktop app entry point
 ├── src/                     # React + Vite Landing & Interactive Web Showcase
-├── electron/                # Electron shell wrapper
-├── public/                  # Static web assets
-├── ss/                      # UI screenshots
+├── electron/                # Electron main & preload wrapper
+├── public/                  # Static web assets & downloads/vaartanotes-desktop.exe
+├── ss/                      # UI screenshots (desktop-app-ui.png, website-landing-ui.jpg)
 ├── skills/                  # 01-PRD.md .. 09-STEP-BY-STEP-BUILD-GUIDE.md
-├── package.json             # Web / Electron scripts (npm run dev:web)
+├── package.json             # Web / Electron scripts (dev:web, build:web, build:exe)
 └── README.md                # Project documentation & roadmap
 ```
 
