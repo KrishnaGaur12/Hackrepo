@@ -1,5 +1,6 @@
 """64px floating jet-black icon rail + Audio & Recording Popover Drawer for VaartaNotes."""
-from PyQt6.QtCore import Qt, QPoint, QRectF, pyqtSignal
+import math
+from PyQt6.QtCore import Qt, QPoint, QRectF, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PyQt6.QtWidgets import (
     QFrame,
@@ -153,6 +154,71 @@ class AudioPopover(QFrame):
         self._lay.addWidget(w)
 
 
+class _RailBarcodeWave(QWidget):
+    """Animated vertical barcode-style equalizer bars at the bottom of the left rail."""
+
+    _BAR_SPEC = (
+        (1.4, 0.90, 0.0),
+        (2.4, 0.58, 0.7),
+        (1.2, 0.68, 1.4),
+        (1.8, 0.84, 2.1),
+        (1.2, 0.62, 2.8),
+        (1.0, 0.52, 3.5),
+        (2.4, 0.92, 4.2),
+        (1.4, 0.74, 4.9),
+        (1.4, 0.60, 5.6),
+        (1.2, 0.54, 6.3),
+        (1.4, 0.64, 7.0),
+        (2.2, 0.80, 7.7),
+        (1.4, 0.82, 8.4),
+        (1.0, 0.48, 9.1),
+        (2.0, 0.64, 9.8),
+    )
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(46, 28)
+        self.setToolTip("Live Audio Pulse")
+        self._phase = 0.0
+        self._state = RecordingState.IDLE
+        self._timer = QTimer(self)
+        self._timer.setInterval(55)
+        self._timer.timeout.connect(self._tick)
+        self._timer.start()
+
+    def set_recording_state(self, state: RecordingState):
+        self._state = state
+
+    def _tick(self):
+        step = 0.24 if self._state == RecordingState.RECORDING else 0.09
+        self._phase = (self._phase + step) % (math.tau * 4)
+        self.update()
+
+    def paintEvent(self, event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+        card = QRectF(0.5, 0.5, self.width() - 1.0, self.height() - 1.0)
+        p.setPen(QPen(QColor("#262623"), 1.0))
+        p.setBrush(QColor("#FAF8F4"))
+        p.drawRoundedRect(card, 8.0, 8.0)
+
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor("#181816"))
+
+        baseline_y = self.height() - 5.0
+        max_h = self.height() - 10.0
+        x = 5.5
+        amp = 0.34 if self._state == RecordingState.RECORDING else 0.18
+        for width, base_ratio, offset in self._BAR_SPEC:
+            wave = 0.5 + 0.5 * math.sin(self._phase + offset)
+            ratio = max(0.24, min(1.0, base_ratio - amp * 0.5 + amp * wave))
+            h = max_h * ratio
+            p.drawRect(QRectF(x, baseline_y - h, width, h))
+            x += width + 1.0
+        p.end()
+
+
 class IconRail(QFrame):
     """Sleek 64px floating jet-black icon rail matching VaartaNotes editorial design."""
 
@@ -233,6 +299,10 @@ class IconRail(QFrame):
             self._buttons[key] = btn
 
         lay.addStretch(1)
+
+        self._wave_anim = _RailBarcodeWave(self)
+        lay.addWidget(self._wave_anim, alignment=Qt.AlignmentFlag.AlignHCenter)
+
         self._active_key = "overview"
 
     def _on_btn_clicked(self, key: str):
@@ -247,3 +317,4 @@ class IconRail(QFrame):
 
     def set_recording_state(self, state: RecordingState):
         self._brand_btn.setIcon(_draw_brand_badge(state))
+        self._wave_anim.set_recording_state(state)

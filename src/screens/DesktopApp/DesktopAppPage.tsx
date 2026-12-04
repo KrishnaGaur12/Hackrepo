@@ -438,6 +438,60 @@ export const DesktopAppPage: React.FC = () => {
             >
               <Power size={15} aria-hidden="true" />
             </button>
+
+            <div
+              aria-hidden="true"
+              title="Live Audio Pulse"
+              className="hidden lg:flex h-7 w-11 items-end justify-between rounded-lg px-1.5 py-1.5"
+              style={{
+                backgroundColor: '#FAF8F4',
+                border: '1px solid var(--border-strong)'
+              }}
+            >
+              {[
+                { w: 1.5, h: 90, d: 0 },
+                { w: 2.5, h: 58, d: 0.15 },
+                { w: 1.5, h: 72, d: 0.3 },
+                { w: 2, h: 85, d: 0.45 },
+                { w: 1.5, h: 60, d: 0.6 },
+                { w: 2.5, h: 92, d: 0.75 },
+                { w: 1.5, h: 70, d: 0.9 },
+                { w: 2, h: 55, d: 1.05 },
+                { w: 1.5, h: 80, d: 1.2 },
+                { w: 2.5, h: 64, d: 1.35 }
+              ].map((bar, idx) => (
+                <motion.span
+                  key={idx}
+                  className="block rounded-[0.5px]"
+                  style={{
+                    width: `${bar.w}px`,
+                    height: `${bar.h}%`,
+                    backgroundColor: '#181816',
+                    transformOrigin: 'bottom'
+                  }}
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          scaleY:
+                            state.recorder.status === 'recording'
+                              ? [0.45, 1, 0.55, 0.9, 0.45]
+                              : [0.65, 0.95, 0.72, 0.88, 0.65]
+                        }
+                  }
+                  transition={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          duration: state.recorder.status === 'recording' ? 1.15 : 2.4,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: bar.d
+                        }
+                  }
+                />
+              ))}
+            </div>
           </div>
         </aside>
 
