@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSplitter,
+    QStackedLayout,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
@@ -263,11 +264,23 @@ class VinxaLibraryWidget(QWidget):
         play_row.addStretch()
         right_lay.addLayout(play_row)
 
-        # Segments view (rich HTML with distinct Coral timestamps + click-to-seek)
+        # Segments view layered over animated blurred waveform ribbon backdrop
+        from app.ui.ribbon_backdrop import TranscriptRibbonBackdrop
+        seg_stack_container = QWidget()
+        seg_stack = QStackedLayout(seg_stack_container)
+        seg_stack.setStackingMode(QStackedLayout.StackingMode.StackAll)
+
         self._segments_view = QTextBrowser()
         self._segments_view.setOpenLinks(False)
         self._segments_view.anchorClicked.connect(self._on_segment_anchor_clicked)
-        right_lay.addWidget(self._segments_view, stretch=1)
+        self._segments_view.setStyleSheet(
+            "QTextBrowser { background-color: rgba(255, 255, 255, 0.78); border: 1px solid #E6E1D6; border-radius: 12px; padding: 8px; }"
+        )
+        self._ribbon_backdrop = TranscriptRibbonBackdrop()
+        seg_stack.addWidget(self._ribbon_backdrop)
+        seg_stack.addWidget(self._segments_view)
+        self._segments_view.raise_()
+        right_lay.addWidget(seg_stack_container, stretch=1)
 
         # MOM / Summary box
         self._summary_box = QTextBrowser()

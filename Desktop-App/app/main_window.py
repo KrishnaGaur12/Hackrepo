@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QSplitter,
     QTabWidget, QMenuBar, QStatusBar, QMessageBox, QLabel, QTextBrowser,
-    QPushButton, QDialog
+    QPushButton, QDialog, QStackedLayout
 )
 from PyQt6.QtCore import Qt, QTimer, QEvent
 from PyQt6.QtGui import QAction
@@ -122,12 +122,23 @@ class MainWindow(QMainWindow):
         self.meet_agent_tab.start_recording_requested.connect(self._start_recording)
         self.vinxa.session_saved.connect(lambda _: self.meet_agent_tab.refresh_sessions_combo())
         self.tabs.insertTab(2, self.meet_agent_tab, "Meet Agent & Connectors")
+        from app.ui.ribbon_backdrop import TranscriptRibbonBackdrop
+        live_container = QWidget()
+        live_stack = QStackedLayout(live_container)
+        live_stack.setStackingMode(QStackedLayout.StackingMode.StackAll)
         self.live_transcript_box = QTextBrowser()
-        self.live_transcript_box.setStyleSheet("font-size: 14px; padding: 10px;")
-        self.live_transcript_box.setHtml(
-            "<p style='color:#a6adc8;'>Press <b>Ctrl+Alt+R</b> or click <b>Record</b> to see live transcription here and in the floating overlay.</p>"
+        self.live_transcript_box.setStyleSheet(
+            "QTextBrowser { font-size: 14px; padding: 10px; background-color: rgba(255, 255, 255, 0.78); border: 1px solid #E6E1D6; border-radius: 12px; }"
         )
-        self.tabs.insertTab(1, self.live_transcript_box, "Live Transcript")
+        self.live_transcript_box.setHtml(
+            "<p style='color:#5E5B54;'>Press <b>Ctrl+Alt+R</b> or click <b>Start</b> to see live transcription here and in the floating overlay.</p>"
+        )
+        self._live_ribbon_backdrop = TranscriptRibbonBackdrop()
+        live_stack.addWidget(self._live_ribbon_backdrop)
+        live_stack.addWidget(self.live_transcript_box)
+        self.live_transcript_box.raise_()
+        self._live_tab_container = live_container
+        self.tabs.insertTab(1, live_container, "Live Transcript")
         self.vinxa.live_partial.connect(self._on_main_live_partial)
         self.vinxa.live_final.connect(self._on_main_live_final)
         self._live_lines = []
@@ -481,8 +492,8 @@ class MainWindow(QMainWindow):
         if self.recorder.state == RecordingState.RECORDING and self.recorder._current_session:
             self._live_lines = []
             self._live_partial_line = ""
-            self.live_transcript_box.setHtml("<p style='color:#f38ba8;'><b>● Listening… speak now</b></p>")
-            self.tabs.setCurrentWidget(self.live_transcript_box)
+            self.live_transcript_box.setHtml("<p style='color:#D9532F;'><b>● Listening… speak now</b></p>")
+            self.tabs.setCurrentWidget(self._live_tab_container)
             model_size = self.config.get("transcription", "model_size") or "base.en"
             self.vinxa.start_live_session(
                 self.recorder._current_session["id"],
