@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-bg-canvas-outer: var(--bg-canvas-outer);
+  --color-bg-app: var(--bg-app);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-dark-forest: var(--bg-dark-forest);
+  --color-bg-dark-charcoal: var(--bg-dark-charcoal);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-cta-lavender: var(--cta-lavender);
+  --color-accent-coral: var(--accent-coral);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-mint: var(--accent-mint);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-teal: var(--accent-teal);
+  --color-state-rec: var(--state-rec);
+  --color-state-paused: var(--state-paused);
+  --color-state-success: var(--state-success);
+  --color-state-offline: var(--state-offline);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-dark: var(--text-on-dark);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas-outer);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Transparent electron window support when ?window=overlay or ?window=pill */
+html.is-transparent-window,
+html.is-transparent-window body,
+html.is-transparent-window #root {
+  background-color: var(--bg-transparent);
+}
+
+/* Editorial Typography Utilities */
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.eyebrow-kicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Instant 2px focus ring */
+.onrecord-focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="slider"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-coral);
+  outline-offset: 2px;
+  transition: none !important;
+}
+
+/* Refined Editorial Interactive Controls */
+.onrecord-btn {
+  border-radius: var(--radius-pill);
+  transition:
+    transform 120ms var(--ease-standard),
+    box-shadow 120ms var(--ease-standard),
+    background-color var(--dur-micro) var(--ease-standard),
+    border-color var(--dur-micro) var(--ease-standard),
+    opacity var(--dur-micro) var(--ease-standard);
+}
+
+.onrecord-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Primary CTA: Warm Champagne / Ivory Gold pill with crisp 1px obsidian border */
+.onrecord-btn-primary {
+  background-color: var(--cta-lavender);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.onrecord-btn-primary:hover:not(:disabled) {
+  background-color: var(--cta-lavender-hover);
+  box-shadow: var(--shadow-tactile);
+}
+
+.onrecord-btn-dark {
+  background-color: var(--bg-dark-charcoal);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-strong);
+}
+
+.onrecord-btn-dark:hover:not(:disabled) {
+  background-color: var(--bg-dark-forest);
+  box-shadow: var(--shadow-tactile);
+}
+
+.onrecord-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.onrecord-btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}
+
+.onrecord-btn-ghost {
+  background-color: var(--bg-transparent);
+  color: var(--text-secondary);
+  border: 1px solid var(--bg-transparent);
+}
+
+.onrecord-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.onrecord-btn-danger {
+  background-color: var(--state-rec-bg);
+  color: var(--state-rec-text);
+  border: 1px solid var(--state-rec-border);
+}
+
+.onrecord-btn-danger:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.onrecord-btn-danger-solid {
+  background-color: var(--accent-coral);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-strong);
+}
+
+/* Architectural Bento Card Surfaces */
+.onrecord-card {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+}
+
+.onrecord-card-tactile {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+}
+
+.onrecord-bento-sage {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-bento);
+}
+
+.onrecord-bento-dark {
+  background-color: var(--bg-dark-charcoal);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-bento);
+}
+
+.onrecord-bento-forest {
+  background-color: var(--bg-dark-forest);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-bento);
+}
+
+.onrecord-surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+}
+
+.onrecord-row-pill {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition:
+    border-color var(--dur-micro) var(--ease-standard),
+    background-color var(--dur-micro) var(--ease-standard);
+}
+
+.onrecord-row-pill:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-app);
+}
+
+.onrecord-pill {
+  border-radius: var(--radius-pill);
+}
+
+.onrecord-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.onrecord-keycap-active {
+  background-color: var(--cta-lavender);
+  transform: translateY(1px);
+}
+
+@keyframes onrecord-mark-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+mark.onrecord-mark {
+  background-color: var(--mark-bg);
+  color: var(--text-primary);
+  border-bottom: 1.5px solid var(--mark-border);
+  border-radius: 3px;
+  padding: 0 3px;
+  animation: onrecord-mark-in 150ms var(--ease-standard) both;
+}
+
+@keyframes onrecord-warning-pulse {
+  0% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+.onrecord-warning-pulse {
+  animation: onrecord-warning-pulse 400ms var(--ease-standard) 1;
+}
+
+@keyframes onrecord-conflict-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.onrecord-conflict-shake {
+  animation: onrecord-conflict-shake 180ms var(--ease-standard) 1;
+}
+
+.electron-drag-region {
+  -webkit-app-region: drag;
+}
+
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-transparent);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onrecord-btn:active:not(:disabled) {
+    transform: none;
+  }
+  mark.onrecord-mark,
+  .onrecord-warning-pulse,
+  .onrecord-conflict-shake {
+    animation: none !important;
+  }
+}

@@ -96,6 +96,13 @@ cd Desktop-App
 powershell -ExecutionPolicy Bypass -File scripts\verify-offline.ps1
 ```
 
+### Website / Interactive Web Showcase
+
+```powershell
+npm install
+npm run dev:web      # starts the Vite React landing & interactive UI showcase
+```
+
 ---
 
 ## Future Roadmap & Planned Features

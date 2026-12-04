@@ -12,6 +12,11 @@ vinxa_data/
 *.log
 .env
 VelloeHack/
+node_modules/
+dist-web/
+out/
+release/
+*.tsbuildinfo
 Desktop-App/.venv/
 Desktop-App/recordings/
 Desktop-App/vinxa_data/
