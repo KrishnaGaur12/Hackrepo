@@ -544,7 +544,7 @@ export const LandingPage: React.FC = () => {
                   >
                     <span style={{ color: 'var(--text-primary)' }}>
                       {downloadNotice === 'windows'
-                        ? 'Downloading OnRecord-Desktop.exe (Windows 10/11). You can also try the live workspace or gallery below.'
+                        ? 'Downloading vaartanotes-desktop.exe (Windows 10/11). You can also try the live workspace or gallery below.'
                         : `${downloadNotice === 'mac' ? 'Mac' : 'Linux'} desktop packages are coming soon. Download the Windows .exe or try the live workspace now.`}
                     </span>
                     <div className="flex items-center gap-2">
@@ -1108,7 +1108,7 @@ export const LandingPage: React.FC = () => {
                 },
                 {
                   q: "Do I still need to tell people I'm recording?",
-                  a: 'Yes. Laws differ by place, and telling people is your responsibility. OnRecord reminds you.'
+                  a: 'Yes. Laws differ by place, and telling people is your responsibility. VaartaNotes reminds you.'
                 },
                 {
                   q: 'Where is my data?',

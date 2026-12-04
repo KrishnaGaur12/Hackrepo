@@ -35,7 +35,7 @@ export const PrivacyPage: React.FC = () => {
               Privacy &amp; consent
             </h1>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {BRAND.subTagline} Here is exactly how OnRecord handles audio, transcripts, network blocking, and deletion.
+              {BRAND.subTagline} Here is exactly how VaartaNotes handles audio, transcripts, network blocking, and deletion.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ export const PrivacyPage: React.FC = () => {
               How deletion works
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-on-dark-muted)' }}>
-              When you delete a session in the Library, OnRecord removes three items stored in{' '}
+              When you delete a session in the Library, VaartaNotes removes three items stored in{' '}
               <code className="font-mono-tabular text-xs" style={{ color: 'var(--accent-mint)' }}>
                 {BRAND.dataFolder}
               </code>

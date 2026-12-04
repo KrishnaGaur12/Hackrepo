@@ -1,8 +1,8 @@
 {
-  "name": "onrecord-desktop",
+  "name": "vaartanotes-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "OnRecord Desktop — On the record. Off the cloud. Live transcription that never leaves your laptop.",
+  "description": "VaartaNotes — On the record. Off the cloud. Live transcription that never leaves your laptop.",
   "main": "./out/main/main.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -15,8 +15,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json"
   },
   "build": {
-    "appId": "com.onrecord.desktop",
-    "productName": "OnRecord Desktop",
+    "appId": "com.vaartanotes.desktop",
+    "productName": "VaartaNotes",
     "directories": {
       "output": "release"
     },
@@ -38,7 +38,7 @@
       "signAndEditExecutable": false
     },
     "portable": {
-      "artifactName": "OnRecord-Desktop.exe"
+      "artifactName": "vaartanotes-desktop.exe"
     }
   },
   "dependencies": {

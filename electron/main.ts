@@ -84,7 +84,7 @@ function formatDuration(sec: number): string {
 }
 
 function getDataFolderPath(): string {
-  return join(app.getPath('appData'), 'OnRecord')
+  return join(app.getPath('appData'), 'VaartaNotes')
 }
 
 function buildPngTrayIcon(status: RecorderStatus): Electron.NativeImage {
@@ -214,7 +214,7 @@ function syncTrayAndWindows(): void {
           }`
         : state.recorder.status === 'paused'
           ? `Paused ${formatDuration(state.recorder.elapsedSeconds)}`
-          : 'OnRecord: idle (Ctrl+Alt+R to record)'
+          : 'VaartaNotes: idle (Ctrl+Alt+R to record)'
     tray.setToolTip(tooltip)
     tray.setImage(buildPngTrayIcon(state.recorder.status))
     tray.setContextMenu(buildTrayContextMenu())
@@ -304,7 +304,7 @@ function buildTrayContextMenu(): Electron.Menu {
     },
     { type: 'separator' },
     {
-      label: 'Quit OnRecord',
+      label: 'Quit VaartaNotes',
       click: () => handleAction('requestQuit')
     }
   ])
@@ -344,7 +344,7 @@ function ensureMainWindow(target: 'overview' | 'library' | 'onboarding' | 'setti
       height: 800,
       minWidth: 880,
       minHeight: 620,
-      title: 'OnRecord Desktop — On the record. Off the cloud.',
+      title: 'VaartaNotes — On the record. Off the cloud.',
       backgroundColor: '#E6E1D6',
       autoHideMenuBar: true,
       webPreferences: {

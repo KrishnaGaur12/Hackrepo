@@ -24,7 +24,7 @@ export const MERMAID_FLOW_SOURCE = `flowchart TD
  X -->|Delete| DM[Delete modal] -->|Permanently Delete| RC[Deletion receipt toast] --> L
  T -->|Tray Settings| ST[Settings]
  ST -->|Run setup check| B
- R -->|Quit OnRecord| Q[Quit confirm dialog]
+ R -->|Quit VaartaNotes| Q[Quit confirm dialog]
  R -->|Error| ER[Warning in overlay footer or toast]`
 
 export const MermaidFlowDiagram: React.FC = () => {

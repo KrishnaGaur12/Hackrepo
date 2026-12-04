@@ -8,18 +8,18 @@ import type {
 } from './schemas'
 
 export const BRAND = {
-  name: 'OnRecord Desktop',
-  shortName: 'OnRecord',
+  name: 'VaartaNotes',
+  shortName: 'VaartaNotes',
   tagline: 'On the record. Off the cloud.',
   subTagline: 'Live transcription that never leaves your laptop.',
   pitch:
-    'OnRecord Desktop records your microphone and your meeting audio together and writes the transcript live. Zoom, Teams, Meet or a phone on speaker. Nothing leaves your laptop.',
-  hackathonFooter: 'OnRecord Desktop · Built for VelloeHack',
+    'VaartaNotes records your microphone and your meeting audio together and writes the transcript live. Zoom, Teams, Meet or a phone on speaker. Nothing leaves your laptop.',
+  hackathonFooter: 'VaartaNotes · Built for VelloeHack',
   dataFolder: '%APPDATA%\\OnRecord',
   userDisplayName: 'Aarav',
   clientDisplayName: 'Meera',
   todayLabel: 'Dec 4, 2026',
-  githubUrl: 'https://github.com/onrecord-desktop/onrecord'
+  githubUrl: 'https://github.com/vaartanotes-desktop/onrecord'
 } as const
 
 export const CONSENT_SCRIPT =
@@ -351,7 +351,7 @@ export const PRIVACY_CARDS = [
   {
     id: 'always-know',
     title: "You'll always know",
-    body: 'A red indicator shows in the tray, on the taskbar and in the overlay whenever OnRecord records.'
+    body: 'A red indicator shows in the tray, on the taskbar and in the overlay whenever VaartaNotes records.'
   },
   {
     id: 'stays-local',

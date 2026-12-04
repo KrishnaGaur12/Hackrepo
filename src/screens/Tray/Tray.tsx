@@ -37,7 +37,7 @@ export function getTrayTooltip(
   if (status === 'paused') {
     return `Paused ${formatDuration(elapsedSeconds)}`
   }
-  return 'OnRecord: idle (Ctrl+Alt+R to record)'
+  return 'VaartaNotes: idle (Ctrl+Alt+R to record)'
 }
 
 export const TrayIconButton: React.FC<TrayIconButtonProps> = ({
@@ -122,7 +122,7 @@ export const TrayMenu: React.FC<TrayMenuProps> = ({
   return (
     <div
       role="menu"
-      aria-label="OnRecord system tray menu"
+      aria-label="VaartaNotes system tray menu"
       className="relative w-72 rounded-2xl p-2 text-xs select-none"
       style={{
         backgroundColor: 'var(--bg-elevated)',
@@ -292,7 +292,7 @@ export const TrayMenu: React.FC<TrayMenuProps> = ({
 
       <MenuItem
         icon={<Power size={13} style={{ color: 'var(--state-rec-text)' }} />}
-        label="Quit OnRecord"
+        label="Quit VaartaNotes"
         onClick={onQuit}
       />
     </div>

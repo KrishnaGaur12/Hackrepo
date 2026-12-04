@@ -15,7 +15,7 @@ export const LandingNav: React.FC<{ onDownloadClick?: (platform?: DownloadPlatfo
     if (onDownloadClick) return
     setNavNotice(
       platform === 'windows'
-        ? 'Downloading OnRecord-Desktop.exe (Windows 10/11).'
+        ? 'Downloading vaartanotes-desktop.exe (Windows 10/11).'
         : `${platform === 'mac' ? 'Mac' : 'Linux'} build is coming soon. Try the live app or Windows .exe.`
     )
   }

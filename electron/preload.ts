@@ -105,5 +105,5 @@ const api = {
   resetMockScript: () => ipcRenderer.send('onrecord:action', 'resetMockScript')
 }
 
-contextBridge.exposeInMainWorld('onrecord', api)
+contextBridge.exposeInMainWorld('VaartaNotes', api)
 contextBridge.exposeInMainWorld('vinxa', api)

@@ -21,7 +21,7 @@ const CLICK_MAP_GROUPS: Array<{ surface: string; rows: ClickRow[] }> = [
       { control: 'Microphone / System audio submenus', outcome: 'Device list, switches device, toast "Audio device changed"', targetSection: '#gallery-tray' },
       { control: 'Privacy & consent…', outcome: 'Privacy & Consent modal', targetSection: '#gallery-modals' },
       { control: 'Settings…', outcome: 'Settings window', targetSection: '#gallery-settings' },
-      { control: 'Quit OnRecord', outcome: 'Quits (Quit confirm dialog if recording)', targetSection: '#gallery-modals' }
+      { control: 'Quit VaartaNotes', outcome: 'Quits (Quit confirm dialog if recording)', targetSection: '#gallery-modals' }
     ]
   },
   {
@@ -66,7 +66,7 @@ const CLICK_MAP_GROUPS: Array<{ surface: string; rows: ClickRow[] }> = [
       { control: '"Open Windows Settings"', outcome: 'Opens ms-settings:privacy-microphone', targetSection: '#gallery-onboarding' },
       { control: 'Done. Press Ctrl+Alt+R to try', outcome: 'Closes wizard, shows Try it hint on overlay', targetSection: '#gallery-overlay' },
       { control: 'Settings Tabs · "Run setup check"', outcome: 'Switches panels · jumps to Onboarding step 2', targetSection: '#gallery-settings' },
-      { control: '"Open folder" · "Delete all data" · "Revert"', outcome: 'Opens %APPDATA%\\OnRecord · Delete all modal · restores hotkeys', targetSection: '#gallery-settings' }
+      { control: '"Open folder" · "Delete all data" · "Revert"', outcome: 'Opens %APPDATA%\\VaartaNotes · Delete all modal · restores hotkeys', targetSection: '#gallery-settings' }
     ]
   }
 ]

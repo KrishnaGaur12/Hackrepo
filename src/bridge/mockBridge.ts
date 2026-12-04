@@ -669,7 +669,7 @@ export function createMockBridge(): OnRecordBridge {
         emit()
       } else {
         pushToastInternal({
-          title: 'OnRecord closed',
+          title: 'VaartaNotes closed',
           body: 'Tray process stopped cleanly.',
           variant: 'default',
           durationMs: 4000

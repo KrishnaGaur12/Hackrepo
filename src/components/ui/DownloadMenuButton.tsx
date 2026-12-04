@@ -134,8 +134,8 @@ export const DownloadMenuButton: React.FC<DownloadMenuButtonProps> = ({
             >
             <a
               role="menuitem"
-              href="/downloads/OnRecord-Desktop.exe"
-              download="OnRecord-Desktop.exe"
+              href="/downloads/vaartanotes-desktop.exe"
+              download="vaartanotes-desktop.exe"
               onClick={() => {
                 closeAll()
                 onSelectPlatform?.('windows')

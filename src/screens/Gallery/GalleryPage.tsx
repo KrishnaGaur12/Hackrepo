@@ -82,7 +82,7 @@ export const GalleryPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <OnRecordLogo size={20} />
               <h1 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                OnRecord Desktop — UI Gallery, Flow Map &amp; Click Map
+                VaartaNotes — UI Gallery, Flow Map &amp; Click Map
               </h1>
             </div>
           </div>

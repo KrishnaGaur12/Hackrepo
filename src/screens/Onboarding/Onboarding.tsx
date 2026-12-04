@@ -198,7 +198,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                   className="font-serif-editorial mt-1 text-3xl font-normal"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  OnRecord <em>Desktop</em>
+                  VaartaNotes <em>Desktop</em>
                 </h1>
                 <p className="mt-1 text-sm font-medium" style={{ color: 'var(--bg-dark-forest)' }}>
                   On the record. Off the cloud.
@@ -553,7 +553,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 </p>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   Recording laws differ by place. Tell everyone on the call that you&apos;re recording.
-                  OnRecord reminds you at the start of every session.
+                  VaartaNotes reminds you at the start of every session.
                 </p>
               </div>
 

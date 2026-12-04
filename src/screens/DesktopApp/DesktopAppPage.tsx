@@ -353,7 +353,7 @@ export const DesktopAppPage: React.FC = () => {
           <div className="flex flex-wrap lg:flex-col items-center gap-1.5 sm:gap-2 lg:gap-4">
             <Link
               to="/"
-              title="OnRecord Landing"
+              title="VaartaNotes Landing"
               aria-label="Back to landing"
               className="flex items-center justify-center p-1"
             >
@@ -430,8 +430,8 @@ export const DesktopAppPage: React.FC = () => {
             </Link>
             <button
               type="button"
-              title="Quit OnRecord"
-              aria-label="Quit OnRecord"
+              title="Quit VaartaNotes"
+              aria-label="Quit VaartaNotes"
               onClick={actions.requestQuit}
               className="onrecord-btn flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center"
               style={{ color: 'var(--accent-coral)' }}
