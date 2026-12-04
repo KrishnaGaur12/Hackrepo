@@ -17,21 +17,21 @@ QDialog, QMessageBox {
     color: #1A1A1A;
 }
 
-/* Thin Dark-Bezel Header / Menu Bar */
+/* Ultra-Thin Dark-Bezel Header / Menu Bar */
 QMenuBar {
     background-color: #1E1F1D;
     color: #FAF8F4;
     border-bottom: 1px solid #2E302C;
-    padding: 1px 6px;
-    font-size: 9pt;
-    max-height: 24px;
+    padding: 0px 4px;
+    font-size: 8.5pt;
+    max-height: 20px;
 }
 
 QMenuBar::item {
     background-color: transparent;
     color: #FAF8F4;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
 }
 
 QMenuBar::item:selected {

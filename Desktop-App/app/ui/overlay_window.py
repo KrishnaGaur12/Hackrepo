@@ -463,8 +463,8 @@ class OverlayWindow(QWidget):
         label_name = "You" if channel == "you" else "Remote"
         color = "#123524" if channel == "you" else "#6E6F6A"
         html = (
+            f"<span style='color:#FF6C4C;font-size:11px;font-family:Consolas,monospace;font-weight:bold;'>[{_fmt_mmss(t_start_ms)}]</span> "
             f"<span style='color:{color};font-weight:bold;'>{label_name}</span> "
-            f"<span style='color:#7A7B77;font-size:11px;font-family:Consolas,monospace;'>{_fmt_mmss(t_start_ms)}</span> "
             f"<span style='color:#6E6F6A;font-style:italic;'>{text}</span>"
         )
         if key in self._partial_labels:
@@ -494,9 +494,9 @@ class OverlayWindow(QWidget):
         color = "#FF6C4C" if is_bookmark else ("#123524" if channel == "you" else "#6E6F6A")
         overlap_tag = " <span style='color:#FF6C4C;'>⇄</span>" if overlap else ""
         html = (
+            f"<span style='color:#FF6C4C;font-size:11px;font-family:Consolas,monospace;font-weight:bold;'>[{_fmt_mmss(t_start_ms)}]</span> "
             f"<span style='color:{color};font-weight:bold;'>{label_name}</span>"
             f"{overlap_tag} "
-            f"<span style='color:#7A7B77;font-size:11px;font-family:Consolas,monospace;'>{_fmt_mmss(t_start_ms)}</span> "
             f"<span style='color:#1A1A1A;'>{text}</span>"
         )
         if key in self._partial_labels:

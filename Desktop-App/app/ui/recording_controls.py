@@ -34,32 +34,23 @@ class RecordingControls(QWidget):
     def _setup_ui(self):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 2, 0, 2)
-        layout.setSpacing(6)
+        layout.setSpacing(5)
 
-        # Row 1: Primary transport controls (Rec, Pause/Resume, Stop)
-        btn_row1 = QHBoxLayout()
-        btn_row1.setSpacing(5)
-
+        # Vertical stack: one button below the other for a thin left sidebar
         self.record_btn = QPushButton("\u25cf Rec")
         self.record_btn.setObjectName("recordButton")
         self.record_btn.clicked.connect(self.record_clicked.emit)
-        btn_row1.addWidget(self.record_btn)
+        layout.addWidget(self.record_btn)
 
         self.pause_btn = QPushButton("\u23f8 Pause")
         self.pause_btn.setObjectName("pauseButton")
         self.pause_btn.clicked.connect(self.pause_clicked.emit)
-        btn_row1.addWidget(self.pause_btn)
+        layout.addWidget(self.pause_btn)
 
         self.stop_btn = QPushButton("\u25a0 Stop")
         self.stop_btn.setObjectName("stopButton")
         self.stop_btn.clicked.connect(self.stop_clicked.emit)
-        btn_row1.addWidget(self.stop_btn)
-
-        layout.addLayout(btn_row1)
-
-        # Row 2: Mute, Test Mic, Indicator + Timer
-        status_row = QHBoxLayout()
-        status_row.setSpacing(5)
+        layout.addWidget(self.stop_btn)
 
         self.mute_btn = QPushButton("\U0001f3a4 Mute")
         self.mute_btn.setObjectName("muteButton")
@@ -67,7 +58,7 @@ class RecordingControls(QWidget):
             "Mute the microphone while keeping system/app audio recording."
         )
         self.mute_btn.clicked.connect(self.mute_clicked.emit)
-        status_row.addWidget(self.mute_btn)
+        layout.addWidget(self.mute_btn)
 
         self.test_mic_btn = QPushButton("\U0001f399 Test")
         self.test_mic_btn.setObjectName("testMicButton")
@@ -78,9 +69,11 @@ class RecordingControls(QWidget):
         )
         self.test_mic_btn.toggled.connect(self._update_test_mic_style)
         self.test_mic_btn.toggled.connect(self.test_mic_toggled.emit)
-        status_row.addWidget(self.test_mic_btn)
+        layout.addWidget(self.test_mic_btn)
 
-        status_row.addStretch()
+        # Indicator + timer row
+        status_row = QHBoxLayout()
+        status_row.setSpacing(4)
 
         self.recording_indicator = QLabel("")
         self.recording_indicator.setObjectName("recordingIndicator")
@@ -92,6 +85,7 @@ class RecordingControls(QWidget):
         self.timer_label.setObjectName("timerLabel")
         status_row.addWidget(self.timer_label)
 
+        status_row.addStretch()
         layout.addLayout(status_row)
 
     def set_state(self, state):

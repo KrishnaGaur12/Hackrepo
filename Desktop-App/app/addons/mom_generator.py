@@ -47,14 +47,16 @@ def generate_local_mom(session: dict, meeting_type: str = "Corporate Meet") -> s
     actions = extracted["actions"]
     questions = extracted["questions"]
 
-    # Extract key highlights from non-bookmark segments
+    # Extract key highlights from non-bookmark segments with timestamps
     highlights = []
     for s in segs:
         txt = (s.get("text") or "").strip()
-        if txt and "★ bookmark" not in txt and len(txt.split()) >= 5:
+        if txt and "★ bookmark" not in txt:
+            sec = max(0, int((s.get("t_start_ms") or 0) // 1000))
+            ts = f"{sec // 60:02d}:{sec % 60:02d}"
             spk = "You" if s.get("speaker") == "you" else "Remote"
-            highlights.append(f"[{spk}] {txt}")
-        if len(highlights) >= 5:
+            highlights.append(f"[{ts}] {spk}: {txt}")
+        if len(highlights) >= 6:
             break
 
     lines = [f"# Minutes of Meeting ({meeting_type})", f"**Title:** {title}  |  **Date:** {dt_str}\n"]
@@ -62,8 +64,10 @@ def generate_local_mom(session: dict, meeting_type: str = "Corporate Meet") -> s
     if meeting_type == "Corporate Meet":
         lines.append("## Attendees")
         lines.append("- You (Host / Local Mic)\n- Remote Participants\n")
-        lines.append("## Key Decisions")
-        lines.extend(f"- {d}" for d in (decisions or ["No formal decisions recorded."]))
+        lines.append("## Discussion Summary")
+        lines.extend(f"- {h}" for h in (highlights or ["No transcript segments recorded."]))
+        lines.append("\n## Key Decisions")
+        lines.extend(f"- {d}" for d in (decisions or ["See discussion summary above."]))
         lines.append("\n## Action Items & Deliverables")
         lines.extend(f"- {a}" for a in (actions or ["No explicit action items detected."]))
         lines.append("\n## Open Questions / Risks")

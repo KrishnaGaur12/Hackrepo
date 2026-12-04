@@ -263,15 +263,16 @@ class VinxaLibraryWidget(QWidget):
         play_row.addStretch()
         right_lay.addLayout(play_row)
 
-        # Segments list (click a line to seek audio)
-        self._segments_list = QListWidget()
-        self._segments_list.itemClicked.connect(self._on_segment_clicked)
-        self._segments_list.itemDoubleClicked.connect(self._on_segment_double_clicked)
-        right_lay.addWidget(self._segments_list, stretch=1)
+        # Segments view (rich HTML with distinct Coral timestamps + click-to-seek)
+        self._segments_view = QTextBrowser()
+        self._segments_view.setOpenLinks(False)
+        self._segments_view.anchorClicked.connect(self._on_segment_anchor_clicked)
+        right_lay.addWidget(self._segments_view, stretch=1)
 
-        # Summary box
+        # MOM / Summary box
         self._summary_box = QTextBrowser()
-        self._summary_box.setMaximumHeight(130)
+        self._summary_box.setMinimumHeight(140)
+        self._summary_box.setMaximumHeight(230)
         self._summary_box.hide()
         right_lay.addWidget(self._summary_box)
 
@@ -395,21 +396,27 @@ class VinxaLibraryWidget(QWidget):
         self._play_btn.setEnabled(has_audio)
         self._stop_play_btn.setEnabled(has_audio)
 
-        self._segments_list.clear()
-        target_row = 0
-        for idx, seg in enumerate(session.get("segments", [])):
-            spk = "You" if seg["speaker"] == "you" else "Remote"
-            item = QListWidgetItem(f"[{_fmt_ms(seg['t_start_ms'])}] {spk}: {seg['text']}")
-            item.setData(Qt.ItemDataRole.UserRole, seg)
-            self._segments_list.addItem(item)
-            if seek_ms > 0 and abs(seg["t_start_ms"] - seek_ms) < 1500:
-                target_row = idx
-
-        if seek_ms > 0 and self._segments_list.count() > 0:
-            self._segments_list.setCurrentRow(target_row)
-            self._segments_list.scrollToItem(self._segments_list.item(target_row))
-            if has_audio:
-                self._play_from_ms(seek_ms)
+        from html import escape
+        html_rows = []
+        for seg in session.get("segments", []):
+            is_you = seg["speaker"] == "you"
+            spk = "You" if is_you else "Remote"
+            spk_color = "#123524" if is_you else "#0F766E"
+            ts = _fmt_ms(seg["t_start_ms"])
+            txt = escape(seg["text"])
+            html_rows.append(
+                f"<div style='margin-bottom:7px;line-height:1.45;'>"
+                f"<a href='seek:{seg['t_start_ms']}' style='color:#FF6C4C;font-family:Consolas,monospace;"
+                f"font-weight:bold;text-decoration:none;'>[{ts}]</a> "
+                f"<b style='color:{spk_color};'>{spk}:</b> "
+                f"<span style='color:#1A1A1A;'>{txt}</span>"
+                f"</div>"
+            )
+        self._segments_view.setHtml(
+            "".join(html_rows) or "<p style='color:#6E6F6A;'>No transcript segments in this session.</p>"
+        )
+        if seek_ms > 0 and has_audio:
+            self._play_from_ms(seek_ms)
 
         if session.get("summary"):
             self._summary_box.setPlainText(session["summary"])
@@ -464,10 +471,14 @@ class VinxaLibraryWidget(QWidget):
         self._is_playing = False
         self._play_btn.setText("▶ Play")
 
-    def _on_segment_clicked(self, item: QListWidgetItem):
-        seg = item.data(Qt.ItemDataRole.UserRole)
-        if seg and self._play_btn.isEnabled():
-            self._play_from_ms(seg["t_start_ms"])
+    def _on_segment_anchor_clicked(self, url):
+        s = url.toString()
+        if s.startswith("seek:") and self._play_btn.isEnabled():
+            try:
+                ms = int(s.split(":", 1)[1])
+                self._play_from_ms(ms)
+            except ValueError:
+                pass
 
     def _on_segment_double_clicked(self, item: QListWidgetItem):
         seg = item.data(Qt.ItemDataRole.UserRole)
@@ -797,7 +808,7 @@ class VinxaLibraryWidget(QWidget):
         if delete_session(self.db, sid):
             self._current_session = None
             self._current_session_id = None
-            self._segments_list.clear()
+            self._segments_view.clear()
             self._title_lbl.setText("Session permanently deleted")
             self._meta_lbl.setText("")
             self.refresh_sessions()

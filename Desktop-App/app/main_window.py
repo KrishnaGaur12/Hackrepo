@@ -11,7 +11,8 @@ logger = logging.getLogger(__name__)
 
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QSplitter,
-    QTabWidget, QMenuBar, QStatusBar, QMessageBox, QLabel, QTextBrowser
+    QTabWidget, QMenuBar, QStatusBar, QMessageBox, QLabel, QTextBrowser,
+    QPushButton, QDialog
 )
 from PyQt6.QtCore import Qt, QTimer, QEvent
 from PyQt6.QtGui import QAction
@@ -205,13 +206,13 @@ class MainWindow(QMainWindow):
         # Main splitter: left (controls) | right (tabs)
         splitter = QSplitter(Qt.Orientation.Horizontal)
 
-        # Left panel: ultra-thin navbar with start/stop/pause/resume, meters, sources & recordings
+        # Left panel: ultra-thin vertical navbar (155px) with stacked buttons
         left_panel = QWidget()
         left_panel.setObjectName("leftPanel")
-        left_panel.setFixedWidth(195)
+        left_panel.setFixedWidth(155)
         left_layout = QVBoxLayout(left_panel)
-        left_layout.setContentsMargins(4, 4, 4, 4)
-        left_layout.setSpacing(4)
+        left_layout.setContentsMargins(5, 6, 5, 6)
+        left_layout.setSpacing(6)
 
         # Recording controls (buttons row + timer/meters row)
         self.recording_controls = RecordingControls()
@@ -248,27 +249,35 @@ class MainWindow(QMainWindow):
         )
         left_layout.addWidget(self.waveform)
 
-        # Audio sources (collapsible). Stretch is toggled dynamically below.
+        # Audio Sources & Recordings as stacked buttons in the thin sidebar
         self.source_selector = SourceSelector(config=self.config)
-        left_layout.addWidget(self.source_selector)
+        self._sources_dialog = QDialog(self)
+        self._sources_dialog.setWindowTitle("Audio Sources")
+        self._sources_dialog.setMinimumWidth(380)
+        sd_lay = QVBoxLayout(self._sources_dialog)
+        sd_lay.addWidget(self.source_selector)
+        self.source_selector._section.set_expanded(True)
 
-        # Recordings list wrapped in a CollapsibleSection
+        self._audio_sources_btn = QPushButton("Audio Sources…")
+        self._audio_sources_btn.clicked.connect(self._sources_dialog.show)
+        left_layout.addWidget(self._audio_sources_btn)
+
         recordings_dir = self.config.get("output", "directory")
         self.recordings_list = RecordingsList(recordings_dir)
         self._recordings_section = CollapsibleSection("Recordings")
         self._recordings_section.content_layout().addWidget(self.recordings_list)
-        self._recordings_section.set_expanded(True)
-        left_layout.addWidget(self._recordings_section, 1)
+        self._recordings_dialog = QDialog(self)
+        self._recordings_dialog.setWindowTitle("Recordings")
+        self._recordings_dialog.setMinimumSize(420, 460)
+        rd_lay = QVBoxLayout(self._recordings_dialog)
+        rd_lay.addWidget(self.recordings_list)
 
-        # Trailing spacer absorbs space only when both sections are collapsed —
-        # otherwise the expanded section claims its stretch factor uncontested.
-        left_layout.addStretch(0)
+        self._recordings_btn = QPushButton("Recordings…")
+        self._recordings_btn.clicked.connect(self._open_recordings_dialog)
+        left_layout.addWidget(self._recordings_btn)
+
+        left_layout.addStretch(1)
         self._left_layout = left_layout
-        self._left_spacer_index = left_layout.count() - 1
-
-        self.source_selector._section.toggled.connect(self._update_left_panel_stretch)
-        self._recordings_section.toggled.connect(self._update_left_panel_stretch)
-        self._update_left_panel_stretch()
 
         splitter.addWidget(left_panel)
 
@@ -306,21 +315,16 @@ class MainWindow(QMainWindow):
         right_layout.addWidget(self.tabs)
         splitter.addWidget(right_panel)
 
-        splitter.setSizes([195, 1065])
+        splitter.setSizes([155, 1105])
         main_layout.addWidget(splitter)
 
+    def _open_recordings_dialog(self):
+        self.recordings_list.refresh()
+        self._recordings_dialog.show()
+        self._recordings_dialog.raise_()
+
     def _update_left_panel_stretch(self, *_):
-        audio_expanded = self.source_selector._section.is_expanded()
-        rec_expanded = self._recordings_section.is_expanded()
-        self._left_layout.setStretchFactor(
-            self.source_selector, 1 if audio_expanded else 0
-        )
-        self._left_layout.setStretchFactor(
-            self._recordings_section, 1 if rec_expanded else 0
-        )
-        self._left_layout.setStretch(
-            self._left_spacer_index, 0 if (audio_expanded or rec_expanded) else 1
-        )
+        pass
 
     def _setup_statusbar(self):
         self.statusbar = QStatusBar()
@@ -1616,22 +1620,22 @@ class MainWindow(QMainWindow):
         sec = max(0, int(t0 // 1000))
         ts = f"{sec // 60:02d}:{sec % 60:02d}"
         self._live_partial_line = (
-            f"<p><span style='color:{color};font-weight:bold;'>{spk}</span> "
-            f"<span style='color:#6c7086;'>{ts}</span> "
-            f"<i style='color:#a6adc8;'>{text}</i></p>"
+            f"<p><span style='color:#FF6C4C;font-family:Consolas,monospace;font-weight:bold;'>[{ts}]</span> "
+            f"<span style='color:{color};font-weight:bold;'>{spk}</span> "
+            f"<i style='color:#6E6F6A;'>{text}</i></p>"
         )
         self._render_main_live()
 
     def _on_main_live_final(self, ch: str, utt_id: int, t0: int, t1: int, text: str):
         spk = "You" if ch == "you" else "Remote"
-        color = "#89b4fa" if ch == "you" else "#94e2d5"
+        color = "#123524" if ch == "you" else "#0F766E"
         sec = max(0, int(t0 // 1000))
         ts = f"{sec // 60:02d}:{sec % 60:02d}"
         self._live_partial_line = ""
         self._live_lines.append(
-            f"<p><span style='color:{color};font-weight:bold;'>{spk}</span> "
-            f"<span style='color:#6c7086;'>{ts}</span> "
-            f"<span style='color:#cdd6f4;'>{text}</span></p>"
+            f"<p><span style='color:#FF6C4C;font-family:Consolas,monospace;font-weight:bold;'>[{ts}]</span> "
+            f"<span style='color:{color};font-weight:bold;'>{spk}</span> "
+            f"<span style='color:#1A1A1A;'>{text}</span></p>"
         )
         self._render_main_live()
 
