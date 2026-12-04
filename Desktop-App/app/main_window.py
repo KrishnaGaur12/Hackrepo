@@ -203,26 +203,35 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         main_layout = QHBoxLayout(central)
-        main_layout.setContentsMargins(12, 12, 12, 12)
-        main_layout.setSpacing(12)
+        main_layout.setContentsMargins(10, 10, 10, 10)
+        main_layout.setSpacing(10)
 
-        # 64px Floating Jet-Black Icon Rail
-        self.icon_rail = IconRail(self)
-        self.icon_rail.brand_clicked.connect(self._toggle_audio_popover)
-        self.icon_rail.view_selected.connect(self._on_rail_view_selected)
-        main_layout.addWidget(self.icon_rail)
+        # Slim Floating Jet-Black Left Sidebar (145px) with real Start/Pause/Resume/Stop/Mute/Test buttons
+        left_panel = QWidget()
+        left_panel.setObjectName("leftPanel")
+        left_panel.setFixedWidth(145)
+        left_layout = QVBoxLayout(left_panel)
+        left_layout.setContentsMargins(8, 12, 8, 12)
+        left_layout.setSpacing(6)
 
-        # Floating Audio & Recording Popover Drawer (holds existing controls with original IDs)
-        self.audio_popover = AudioPopover(self)
+        from app.ui.icon_rail import _draw_brand_badge
+        self._brand_btn = QPushButton()
+        self._brand_btn.setObjectName("railBrandBtn")
+        self._brand_btn.setFixedSize(42, 42)
+        self._brand_btn.setStyleSheet("background: transparent; border: none; padding: 0px;")
+        self._brand_btn.setIcon(_draw_brand_badge(RecordingState.IDLE))
+        self._brand_btn.setIconSize(self._brand_btn.size())
+        self._brand_btn.setToolTip("VaartaNotes")
+        left_layout.addWidget(self._brand_btn, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         self.recording_controls = RecordingControls()
-        self.audio_popover.add_widget(self.recording_controls)
+        left_layout.addWidget(self.recording_controls)
 
         self.meters_panel = MetersPanel()
         self.meters_panel.setObjectName("metersPanel")
         self.meters_panel.set_gain(self.config.get("audio", "mic_gain"))
         self.meters_panel.gain_changed.connect(self._on_gain_changed)
-        self.audio_popover.add_widget(self.meters_panel)
+        left_layout.addWidget(self.meters_panel)
 
         self.mic_monitor = MicMonitor(
             sample_rate=self.config.get("audio", "sample_rate"),
@@ -238,7 +247,7 @@ class MainWindow(QMainWindow):
             seconds=5,
             sample_rate=self.config.get("audio", "sample_rate"),
         )
-        self.audio_popover.add_widget(self.waveform)
+        left_layout.addWidget(self.waveform)
 
         self.source_selector = SourceSelector(config=self.config)
         self._sources_dialog = QDialog(self)
@@ -248,9 +257,9 @@ class MainWindow(QMainWindow):
         sd_lay.addWidget(self.source_selector)
         self.source_selector._section.set_expanded(True)
 
-        self._audio_sources_btn = QPushButton("Audio Sources…")
+        self._audio_sources_btn = QPushButton("Audio Sources")
         self._audio_sources_btn.clicked.connect(self._sources_dialog.show)
-        self.audio_popover.add_widget(self._audio_sources_btn)
+        left_layout.addWidget(self._audio_sources_btn)
 
         recordings_dir = self.config.get("output", "directory")
         self.recordings_list = RecordingsList(recordings_dir)
@@ -261,6 +270,17 @@ class MainWindow(QMainWindow):
         self._recordings_dialog.setMinimumSize(420, 460)
         rd_lay = QVBoxLayout(self._recordings_dialog)
         rd_lay.addWidget(self.recordings_list)
+
+        self._recordings_btn = QPushButton("Recordings")
+        self._recordings_btn.clicked.connect(self._open_recordings_dialog)
+        left_layout.addWidget(self._recordings_btn)
+
+        self._settings_side_btn = QPushButton("Settings")
+        self._settings_side_btn.clicked.connect(self._open_settings)
+        left_layout.addWidget(self._settings_side_btn)
+
+        left_layout.addStretch(1)
+        main_layout.addWidget(left_panel)
 
         # Right panel: tabs for library, live transcript, meet agent, notes, etc.
         right_panel = QWidget()
@@ -357,7 +377,9 @@ class MainWindow(QMainWindow):
         self.recorder.system_level.connect(self.waveform.append_system_audio)
         self.recorder.system_level.connect(lambda c: self.vinxa.feed_sys_audio(c))
         self.recorder.state_changed.connect(lambda s: self.vinxa.on_state_changed(s, self.recorder.get_elapsed_time()))
-        self.recorder.state_changed.connect(self.icon_rail.set_recording_state)
+        self.recorder.state_changed.connect(
+            lambda s: self._brand_btn.setIcon(_draw_brand_badge(s))
+        )
         self.recorder.time_updated.connect(lambda t: self.vinxa.on_time_updated(t))
 
         # Transcript

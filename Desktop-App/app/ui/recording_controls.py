@@ -36,8 +36,8 @@ class RecordingControls(QWidget):
         layout.setContentsMargins(0, 2, 0, 2)
         layout.setSpacing(5)
 
-        # Vertical stack: one button below the other for a thin left sidebar
-        self.record_btn = QPushButton("\u25cf Rec")
+        # Vertical stack: Start, Pause/Resume, Stop, Mute, Test
+        self.record_btn = QPushButton("\u25cf Start")
         self.record_btn.setObjectName("recordButton")
         self.record_btn.clicked.connect(self.record_clicked.emit)
         layout.addWidget(self.record_btn)
@@ -91,7 +91,7 @@ class RecordingControls(QWidget):
     def set_state(self, state):
         if state == RecordingState.IDLE:
             self.record_btn.setEnabled(True)
-            self.record_btn.setText("\u25cf Rec")
+            self.record_btn.setText("\u25cf Start")
             self.pause_btn.setEnabled(False)
             self.pause_btn.setText("\u23f8 Pause")
             self.stop_btn.setEnabled(False)
