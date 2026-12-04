@@ -43,6 +43,7 @@ from app.ui.chat_panel import ChatPanel
 from app.ai.chat import build_chat_context
 from app.vinxa_controller import VinxaController
 from app.ui.vinxa_library import VinxaLibraryWidget
+from app.ui.meet_agent_tab import MeetAgentTab
 from app.ui.onboarding_dialog import OnboardingDialog
 from app.ui.privacy_dialog import PrivacyDialog
 
@@ -115,6 +116,10 @@ class MainWindow(QMainWindow):
 
         self.vinxa_library = VinxaLibraryWidget(self.vinxa.db, self.vinxa.network_guard)
         self.tabs.insertTab(0, self.vinxa_library, "Library (FTS5)")
+        self.meet_agent_tab = MeetAgentTab(self.vinxa.db, self.vinxa.network_guard)
+        self.meet_agent_tab.start_recording_requested.connect(self._start_recording)
+        self.vinxa.session_saved.connect(lambda _: self.meet_agent_tab.refresh_sessions_combo())
+        self.tabs.insertTab(2, self.meet_agent_tab, "Meet Agent & Connectors")
         self.live_transcript_box = QTextBrowser()
         self.live_transcript_box.setStyleSheet("font-size: 14px; padding: 10px;")
         self.live_transcript_box.setHtml(
@@ -1635,8 +1640,12 @@ class MainWindow(QMainWindow):
         sb.setValue(sb.maximum())
 
     def _on_tab_changed(self, index: int):
-        if self.tabs.widget(index) is self.vinxa_library:
+        w = self.tabs.widget(index)
+        if w is self.vinxa_library:
             self.vinxa_library.refresh_sessions()
+        elif w is self.meet_agent_tab:
+            self.meet_agent_tab.refresh_sessions_combo()
+            self.meet_agent_tab.scan_active_meetings()
 
     def _sync_result_to_vinxa_db(self, result, session):
         """Ensure post-call TranscriptionWorker results are also saved in Vinxa FTS5 history."""

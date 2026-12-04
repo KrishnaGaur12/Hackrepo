@@ -226,3 +226,36 @@ def test_mom_types_and_qr_share(tmp_path):
         assert pdf_bytes.startswith(b"%PDF-")
     finally:
         srv.stop()
+
+
+def test_meet_agent_connectors_and_pipeline(tmp_path):
+    from PyQt6.QtWidgets import QApplication
+    from app.addons.meet_agent import (
+        detect_meeting_platform_from_url,
+        load_team_members,
+        parse_team_members_text,
+        run_autonomous_agent_pipeline,
+        save_team_members,
+    )
+
+    app = QApplication.instance() or QApplication([])
+    assert detect_meeting_platform_from_url("https://meet.google.com/abc-defg-hij") == "Google Meet"
+    assert detect_meeting_platform_from_url("https://zoom.us/j/12345") == "Zoom"
+    assert detect_meeting_platform_from_url("https://teams.microsoft.com/l/meetup-join/1") == "Microsoft Teams"
+
+    db = VinxaDatabase(tmp_path / "agent.db")
+    members = parse_team_members_text("Priya, Lead, priya@acme.com, 919876543210\nRahul, Eng, rahul@acme.com")
+    save_team_members(db, members)
+    assert len(load_team_members(db)) == 2
+
+    db.create_session("ag_1", "Client Sync", 1700000000000)
+    db.insert_segment("ag_1", "you", 1000, 4000, "We agreed to ship v1 on Monday.")
+    db.finish_session("ag_1", 1700000060000, 60000)
+
+    guard = NetworkGuard(offline_mode=True)
+    res = run_autonomous_agent_pipeline(db, "ag_1", "Corporate Meet", guard)
+    assert res["members_count"] == 2
+    assert Path(res["pdf_path"]).exists()
+    assert Path(res["qr_path"]).exists()
+    assert "Team Roster Notified" in res["mom"]
+    db.close()
