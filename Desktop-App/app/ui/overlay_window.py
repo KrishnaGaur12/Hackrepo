@@ -147,14 +147,14 @@ class OverlayWindow(QWidget):
             """
             QWidget#OverlayRoot {
                 background-color: #FAF8F4;
-                border: 1px solid #262623;
+                border: 1.5px solid #262623;
                 border-radius: 18px;
                 color: #181816;
             }
             QFrame#OverlayHeader {
                 background-color: #111110;
-                border-top-left-radius: 17px;
-                border-top-right-radius: 17px;
+                border-top-left-radius: 16px;
+                border-top-right-radius: 16px;
                 border-bottom: 1px solid #262623;
             }
             QPushButton {
@@ -162,15 +162,16 @@ class OverlayWindow(QWidget):
                 color: #F7F5F0;
                 border: none;
                 border-radius: 8px;
-                padding: 3px 7px;
+                padding: 4px 8px;
                 font-size: 11px;
+                font-weight: 500;
             }
             QPushButton:hover { background-color: #3A3A35; }
             QProgressBar {
                 background-color: #214536;
                 border: none;
                 border-radius: 3px;
-                max-height: 6px;
+                max-height: 5px;
             }
             QProgressBar::chunk { background-color: #86C5A3; border-radius: 3px; }
             """
@@ -184,25 +185,25 @@ class OverlayWindow(QWidget):
         root.addWidget(self._container)
 
         main_lay = QVBoxLayout(self._container)
-        main_lay.setContentsMargins(0, 0, 0, 6)
-        main_lay.setSpacing(4)
+        main_lay.setContentsMargins(0, 0, 0, 8)
+        main_lay.setSpacing(6)
 
         # --- Header bar (always visible, cannot be hidden) ---
         self._header = QFrame()
         self._header.setObjectName("OverlayHeader")
-        self._header.setFixedHeight(36)
+        self._header.setFixedHeight(40)
         h_lay = QHBoxLayout(self._header)
-        h_lay.setContentsMargins(10, 4, 8, 4)
+        h_lay.setContentsMargins(12, 4, 10, 4)
         h_lay.setSpacing(6)
 
         self._rec_label = QLabel("○ IDLE 00:00:00")
-        self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #DCDCD6;")
+        self._rec_label.setStyleSheet("font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 600; font-size: 11.5px; color: #E6E1D6;")
         h_lay.addWidget(self._rec_label)
 
         self._offline_badge = QLabel("🔒 Offline")
         self._offline_badge.setStyleSheet(
             "background: #0F261C; color: #86C5A3; border: 1px solid #214536; border-radius: 8px; "
-            "padding: 2px 7px; font-size: 10px; font-weight: bold;"
+            "padding: 2px 7px; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10px; font-weight: 600;"
         )
         h_lay.addWidget(self._offline_badge)
 
@@ -268,27 +269,28 @@ class OverlayWindow(QWidget):
         # --- Consent Banner (non-blocking) ---
         self._consent_bar = QFrame()
         self._consent_bar.setStyleSheet(
-            "background: #F4F3EF; border-bottom: 1px solid #DCDCD6; padding: 4px;"
+            "background: #EFECE4; border-bottom: 1px solid #E6E1D6; padding: 6px 10px;"
         )
         c_lay = QHBoxLayout(self._consent_bar)
-        c_lay.setContentsMargins(8, 4, 8, 4)
+        c_lay.setContentsMargins(10, 5, 10, 5)
+        c_lay.setSpacing(6)
         c_lbl = QLabel("Tell participants you're recording.")
-        c_lbl.setStyleSheet("font-size: 11px; color: #1A1A1A; font-weight: bold;")
+        c_lbl.setStyleSheet("font-size: 11px; color: #181816; font-weight: 600;")
         c_lay.addWidget(c_lbl)
         c_lay.addStretch()
 
         btn_copy = QPushButton("Copy script")
-        btn_copy.setStyleSheet("background: #D8CCF8; color: #1A1A1A; font-weight: 600;")
+        btn_copy.setStyleSheet("background: #F2E7B8; color: #181816; border: 1px solid #262623; font-weight: 600; border-radius: 8px; padding: 4px 10px;")
         btn_copy.clicked.connect(self._on_copy_consent_script)
         c_lay.addWidget(btn_copy)
 
         btn_ack = QPushButton("Informed")
-        btn_ack.setStyleSheet("background: #123524; color: #8EEB6B; font-weight: 600;")
+        btn_ack.setStyleSheet("background: #0F261C; color: #86C5A3; border: 1px solid #214536; font-weight: 600; border-radius: 8px; padding: 4px 10px;")
         btn_ack.clicked.connect(lambda: self._ack_consent("banner_ack"))
         c_lay.addWidget(btn_ack)
 
         btn_skip = QPushButton("Skip")
-        btn_skip.setStyleSheet("background: #DCDCD6; color: #1A1A1A;")
+        btn_skip.setStyleSheet("background: #FFFFFF; color: #5E5B54; border: 1px solid #E6E1D6; border-radius: 8px; padding: 4px 10px;")
         btn_skip.clicked.connect(lambda: self._ack_consent("skipped"))
         c_lay.addWidget(btn_skip)
 

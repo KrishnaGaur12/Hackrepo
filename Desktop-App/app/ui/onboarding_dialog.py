@@ -43,7 +43,7 @@ class OnboardingDialog(QDialog):
         self._back_btn.setEnabled(False)
         nav.addWidget(self._back_btn)
         self._next_btn = QPushButton("Get started")
-        self._next_btn.setStyleSheet("background: #D8CCF8; color: #1A1A1A; font-weight: 600; padding: 6px 14px; border-radius: 12px;")
+        self._next_btn.setStyleSheet("background: #F2E7B8; color: #181816; font-weight: 600; padding: 6px 16px; border: 1px solid #262623; border-radius: 12px;")
         self._next_btn.clicked.connect(self._go_next)
         nav.addWidget(self._next_btn)
         root.addLayout(nav)
