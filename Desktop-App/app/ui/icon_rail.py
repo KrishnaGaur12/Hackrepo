@@ -168,14 +168,16 @@ class IconRail(QFrame):
             QFrame#iconRail {
                 background-color: #111110;
                 border-radius: 18px;
+                border: 1px solid #262623;
             }
             QPushButton#railBrandBtn {
-                background: transparent;
+                background-color: transparent;
                 border: none;
                 padding: 0px;
+                min-height: 42px;
             }
-            QPushButton.railBtn {
-                background: transparent;
+            QPushButton[rail="true"] {
+                background-color: transparent;
                 border: none;
                 border-radius: 21px;
                 min-width: 42px;
@@ -184,8 +186,11 @@ class IconRail(QFrame):
                 max-height: 42px;
                 padding: 0px;
             }
-            QPushButton.railBtn:hover {
-                background-color: rgba(255, 255, 255, 0.08);
+            QPushButton[rail="true"]:hover {
+                background-color: rgba(255, 255, 255, 0.10);
+            }
+            QPushButton[rail="true"]:pressed {
+                background-color: rgba(217, 83, 47, 0.25);
             }
             """
         )
@@ -217,7 +222,8 @@ class IconRail(QFrame):
         ]
         for key, tip in items:
             btn = QPushButton()
-            btn.setProperty("class", "railBtn")
+            btn.setProperty("rail", "true")
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setFixedSize(42, 42)
             btn.setToolTip(tip)
             btn.setIcon(_draw_rail_icon(key, active=(key == "overview")))
