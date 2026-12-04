@@ -45,7 +45,7 @@ from app.ai.chat import build_chat_context
 from app.vinxa_controller import VinxaController
 from app.ui.vinxa_library import VinxaLibraryWidget
 from app.ui.meet_agent_tab import MeetAgentTab
-from app.ui.icon_rail import AudioPopover, IconRail
+from app.ui.icon_rail import _draw_brand_badge
 from app.ui.onboarding_dialog import OnboardingDialog
 from app.ui.privacy_dialog import PrivacyDialog
 
