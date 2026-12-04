@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+recordings/
+vinxa_data/
+*.wav
+*.mp3
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+Desktop-App/.venv/
+Desktop-App/recordings/
+Desktop-App/vinxa_data/

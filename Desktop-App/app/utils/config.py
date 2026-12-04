@@ -1,0 +1,147 @@
+import copy
+import json
+import os
+from pathlib import Path
+
+
+DEFAULT_CONFIG = {
+    "audio": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "mic_device": None,
+        "loopback_device": None,
+        "last_mic": "",
+        "last_mic2": "",
+        "capture_mode": "legacy",
+        "selected_apps": [],
+        "hidden_devices": [],
+        "mic_count": 1,
+        "mic_mute_on_start": False,
+        "mic_gain": 1.0,
+    },
+    "output": {
+        "directory": str(Path(__file__).parent.parent.parent / "recordings"),
+        "format": "wav",
+        "filename_template": "recording_{timestamp}",
+    },
+    "transcription": {
+        "model_size": "base.en",
+        "language": "en",
+        "device": "cpu",
+        "min_duration": 10,
+        "batch_size": 1,
+    },
+    "diarization": {
+        "enabled": False,
+        "hf_token": "",
+        "min_speakers": None,
+        "max_speakers": None,
+    },
+    "ai": {
+        "provider": "none",
+        "api_key": "",
+        "model": "",
+        "local_model_path": "",
+        "embed_model": "all-MiniLM-L6-v2",
+        "auto_summarize": True,
+        "provider_settings": {},
+    },
+    "general": {
+        "min_recording_length": 5,
+        "auto_record": False,
+        "auto_record_threshold": 5,
+        "auto_transcribe": True,
+        "silence_auto_stop": True,
+        "silence_duration": 120,
+        "minimize_to_tray": False,
+        "show_tray_hint": True,
+        "start_menu_offer_done": False,
+    },
+    "ui": {
+        "theme": "dark",
+        "speakers_collapsed": False,
+    },
+}
+
+def _resolve_config_dir() -> Path:
+    candidate = Path.home() / ".vinxa"
+    try:
+        candidate.mkdir(parents=True, exist_ok=True)
+        return candidate
+    except OSError:
+        fallback = Path(__file__).resolve().parent.parent.parent / "vinxa_data"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
+CONFIG_DIR = _resolve_config_dir()
+CONFIG_FILE = CONFIG_DIR / "settings.json"
+
+
+class Config:
+    def __init__(self):
+        self._data = {}
+        self.load()
+
+    def load(self):
+        self._data = None
+        if CONFIG_FILE.exists():
+            try:
+                with open(CONFIG_FILE, "r") as f:
+                    saved = json.load(f)
+                if not isinstance(saved, dict):
+                    raise ValueError("settings root is not an object")
+                self._data = self._deep_merge(DEFAULT_CONFIG, saved)
+            except (json.JSONDecodeError, ValueError, OSError):
+                self._backup_corrupt_file()
+        if self._data is None:
+            self._data = copy.deepcopy(DEFAULT_CONFIG)
+        try:
+            os.makedirs(self._data["output"]["directory"], exist_ok=True)
+        except OSError:
+            self._data["output"]["directory"] = DEFAULT_CONFIG["output"]["directory"]
+            os.makedirs(self._data["output"]["directory"], exist_ok=True)
+
+    def save(self):
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_path = CONFIG_FILE.parent / (CONFIG_FILE.name + ".tmp")
+        with open(tmp_path, "w") as f:
+            json.dump(self._data, f, indent=2)
+        os.replace(tmp_path, CONFIG_FILE)
+
+    def _backup_corrupt_file(self):
+        try:
+            backup = CONFIG_FILE.parent / (CONFIG_FILE.name + ".bak")
+            os.replace(CONFIG_FILE, backup)
+        except OSError:
+            pass
+
+    def get(self, *keys):
+        value = self._data
+        for key in keys:
+            value = value[key]
+        return value
+
+    def set(self, *keys_and_value):
+        keys = keys_and_value[:-1]
+        value = keys_and_value[-1]
+        d = self._data
+        for key in keys[:-1]:
+            d = d[key]
+        d[keys[-1]] = value
+        self.save()
+
+    @property
+    def data(self):
+        return self._data
+
+    def _deep_merge(self, base, override):
+        # Deep-copy so missing sections don't alias (and later mutate)
+        # the module-global DEFAULT_CONFIG through Config.set().
+        result = copy.deepcopy(base)
+        for key, value in override.items():
+            if key in result and isinstance(result[key], dict) and isinstance(value, dict):
+                result[key] = self._deep_merge(result[key], value)
+            else:
+                result[key] = value
+        return result
