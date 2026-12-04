@@ -11,6 +11,7 @@ vinxa_data/
 *.db-shm
 *.log
 .env
+VelloeHack/
 Desktop-App/.venv/
 Desktop-App/recordings/
 Desktop-App/vinxa_data/
