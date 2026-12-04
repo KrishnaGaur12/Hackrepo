@@ -157,6 +157,9 @@ class VinxaLibraryWidget(QWidget):
         self._pdf_btn = QPushButton("Export PDF…")
         self._pdf_btn.setStyleSheet("background-color: #1e3a5f; color: #89b4fa; font-weight: bold;")
         self._pdf_btn.clicked.connect(self._export_pdf)
+        self._wa_btn = QPushButton("WhatsApp…")
+        self._wa_btn.setStyleSheet("background-color: #1e3a2f; color: #a6e3a1; font-weight: bold;")
+        self._wa_btn.clicked.connect(self._send_to_whatsapp)
         self._delete_btn = QPushButton("Delete")
         self._delete_btn.setStyleSheet("background-color: #452632; color: #f38ba8;")
         self._delete_btn.clicked.connect(self._delete_current)
@@ -168,6 +171,7 @@ class VinxaLibraryWidget(QWidget):
             self._copy_btn,
             self._export_btn,
             self._pdf_btn,
+            self._wa_btn,
             self._delete_btn,
         ):
             b.setEnabled(False)
@@ -313,6 +317,7 @@ class VinxaLibraryWidget(QWidget):
             self._copy_btn,
             self._export_btn,
             self._pdf_btn,
+            self._wa_btn,
             self._delete_btn,
         ):
             b.setEnabled(True)
@@ -562,11 +567,88 @@ class VinxaLibraryWidget(QWidget):
         summary_md = self._current_session.get("summary") or ""
         from app.ui.pdf_exporter import export_session_pdf
         out = export_session_pdf(self._current_session, summary_md, path)
-        QMessageBox.information(
+        reply = QMessageBox.information(
             self,
             "PDF Exported",
-            f"Summarized transcript PDF saved to:\n{out}",
+            f"Summarized transcript PDF saved to:\n{out}\n\nOpen PDF now?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
         )
+        if reply == QMessageBox.StandardButton.Yes:
+            import os
+            try:
+                os.startfile(str(out))
+            except Exception:
+                pass
+
+    def _send_to_whatsapp(self):
+        if not self._current_session:
+            return
+        from PyQt6.QtWidgets import QApplication, QCheckBox, QDialog, QTextEdit
+        from app.addons.whatsapp_sender import format_whatsapp_message, open_whatsapp_chat
+
+        if not self._current_session.get("summary"):
+            self._generate_summary()
+            self._current_session = self.db.get_session(self._current_session_id) or self._current_session
+
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Send to WhatsApp")
+        dlg.setMinimumSize(460, 380)
+        lay = QVBoxLayout(dlg)
+
+        row = QHBoxLayout()
+        row.addWidget(QLabel("WhatsApp Phone (with country code):"))
+        phone_edit = QLineEdit()
+        phone_edit.setPlaceholderText("e.g. 919876543210")
+        phone_edit.setText(self.db.get_setting("whatsapp_last_phone", "") or "")
+        row.addWidget(phone_edit)
+        lay.addLayout(row)
+
+        inc_chk = QCheckBox("Include complete transcript (uncheck for Summary only)")
+        inc_chk.setChecked(True)
+        lay.addWidget(inc_chk)
+
+        preview = QTextEdit()
+        def _refresh_preview():
+            msg = format_whatsapp_message(
+                self._current_session,
+                self._current_session.get("summary") or "",
+                include_transcript=inc_chk.isChecked(),
+            )
+            preview.setPlainText(msg)
+        inc_chk.toggled.connect(lambda _: _refresh_preview())
+        _refresh_preview()
+        lay.addWidget(preview, stretch=1)
+
+        btn_row = QHBoxLayout()
+        cancel_b = QPushButton("Cancel")
+        cancel_b.clicked.connect(dlg.reject)
+        send_b = QPushButton("Open in WhatsApp")
+        send_b.setStyleSheet("background-color: #1e3a2f; color: #a6e3a1; font-weight: bold;")
+        btn_row.addStretch()
+        btn_row.addWidget(cancel_b)
+        btn_row.addWidget(send_b)
+        lay.addLayout(btn_row)
+
+        def _do_send():
+            phone = phone_edit.text().strip()
+            self.db.set_setting("whatsapp_last_phone", phone)
+            msg = preview.toPlainText().strip()
+            QApplication.clipboard().setText(msg)
+            try:
+                open_whatsapp_chat(phone, msg, self.network_guard)
+                dlg.accept()
+            except OfflineBlockedError:
+                QMessageBox.warning(
+                    dlg,
+                    "Offline Mode is ON",
+                    "Offline Mode blocks external apps/links.\n\n"
+                    "The message has been copied to your clipboard—turn Offline Mode OFF "
+                    "in Privacy/Tray to open WhatsApp directly.",
+                )
+
+        send_b.clicked.connect(_do_send)
+        dlg.exec()
 
     def _delete_current(self):
         if not self._current_session:

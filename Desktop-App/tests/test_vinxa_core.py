@@ -159,3 +159,26 @@ def test_export_session_pdf(tmp_path):
     data = pdf_path.read_bytes()
     assert data.startswith(b"%PDF-")
     assert len(data) > 500
+
+
+def test_whatsapp_message_and_offline_guard():
+    from app.addons.whatsapp_sender import (
+        build_whatsapp_url,
+        format_whatsapp_message,
+        open_whatsapp_chat,
+    )
+
+    session = {
+        "title": "Acme Review",
+        "segments": [{"speaker": "you", "t_start_ms": 5000, "text": "Hello team"}],
+    }
+    msg = format_whatsapp_message(session, "- Decision A", include_transcript=True)
+    assert "*Acme Review*" in msg
+    assert "Hello team" in msg
+
+    url = build_whatsapp_url("+91 98765-43210", msg, prefer_desktop=True)
+    assert url.startswith("whatsapp://send?phone=919876543210&text=")
+
+    guard = NetworkGuard(offline_mode=True)
+    with pytest.raises(OfflineBlockedError):
+        open_whatsapp_chat("919876543210", msg, guard)
