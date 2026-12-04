@@ -107,7 +107,7 @@ npm run dev:web      # starts the Vite React landing & interactive UI showcase
 
 ## Future Roadmap & Planned Features
 
-> Dedicated space for upcoming capabilities and stretch goals (see [`files (1)/08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md) for add-on contracts).
+> Dedicated space for upcoming capabilities and stretch goals (see [`skills/08-ADDONS-AND-STRETCH-GOALS.md`](skills/08-ADDONS-AND-STRETCH-GOALS.md) for add-on contracts).
 
 > [!IMPORTANT]
 > **Flagship Future Feature — Autonomous AI Voice Twin Agent (`F-00`):**  
@@ -134,4 +134,4 @@ npm run dev:web      # starts the Vite React landing & interactive UI showcase
 ## Docs & Privacy
 
 - **Privacy & Consent Note:** [`Desktop-App/docs/PRIVACY.md`](Desktop-App/docs/PRIVACY.md)
-- **Specs & Architecture:** [`files (1)/01-PRD.md`](files%20(1)/01-PRD.md) – [`08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md)
+- **Specs & Architecture:** [`skills/01-PRD.md`](skills/01-PRD.md) – [`09-STEP-BY-STEP-BUILD-GUIDE.md`](skills/09-STEP-BY-STEP-BUILD-GUIDE.md)
