@@ -131,13 +131,16 @@ class VinxaController(QObject):
         self._mic_vad = ChannelVadChunker("you", rms_threshold=0.010)
         self._sys_vad = ChannelVadChunker("remote", rms_threshold=0.006)
 
-        # Normalize model name for faster-whisper
+        # Normalize model name for faster-whisper; use multilingual 'base' when non-English if available
+        lang = self.db.get_setting("stt_language", "en") or "en"
         fw_model = model_size if model_size in ("tiny.en", "base.en", "small.en", "tiny", "base", "small") else "base.en"
+        if lang != "en" and fw_model.endswith(".en"):
+            fw_model = fw_model[:-3]
         self._stt_worker = LiveSttWorker(
             model_size=fw_model,
             device="cpu",
             offline_only=self.network_guard.offline_mode,
-            language="en",
+            language=lang,
         )
         self._stt_worker.partial_ready.connect(self._on_partial_segment)
         self._stt_worker.final_ready.connect(self._on_final_segment)

@@ -182,3 +182,47 @@ def test_whatsapp_message_and_offline_guard():
     guard = NetworkGuard(offline_mode=True)
     with pytest.raises(OfflineBlockedError):
         open_whatsapp_chat("919876543210", msg, guard)
+
+
+def test_mom_types_and_qr_share(tmp_path):
+    import urllib.request
+    from PyQt6.QtWidgets import QApplication
+    from app.addons.mom_generator import generate_local_mom
+    from app.addons.qr_share import LocalShareServer, make_qr_png_bytes
+    from app.ui.pdf_exporter import export_session_pdf
+
+    app = QApplication.instance() or QApplication([])
+    session = {
+        "id": "mom_qr_1",
+        "title": "Architecture Sync",
+        "started_at": 1700000000000,
+        "duration_ms": 60000,
+        "segments": [
+            {"speaker": "you", "t_start_ms": 1000, "text": "We decided to use SQLite FTS5."},
+            {"speaker": "remote", "t_start_ms": 4000, "text": "I will send the benchmark by Friday."},
+        ],
+    }
+
+    corp_mom = generate_local_mom(session, "Corporate Meet")
+    edu_mom = generate_local_mom(session, "Educational Meet")
+    fam_mom = generate_local_mom(session, "Family Meet")
+    assert "Action Items & Deliverables" in corp_mom
+    assert "Assignments & Study Tasks" in edu_mom
+    assert "Plans & Decisions" in fam_mom
+
+    pdf_path = tmp_path / "share.pdf"
+    export_session_pdf(session, corp_mom, pdf_path, meeting_type="Corporate Meet")
+
+    srv = LocalShareServer()
+    try:
+        url = srv.publish_session(session, corp_mom, pdf_path)
+        qr_png = make_qr_png_bytes(url)
+        assert qr_png.startswith(b"\x89PNG")
+
+        local_url = url.replace(url.split("/")[2], f"127.0.0.1:{srv._port}")
+        html = urllib.request.urlopen(local_url, timeout=3).read().decode("utf-8")
+        assert "Architecture Sync" in html
+        pdf_bytes = urllib.request.urlopen(local_url + "meeting.pdf", timeout=3).read()
+        assert pdf_bytes.startswith(b"%PDF-")
+    finally:
+        srv.stop()

@@ -164,10 +164,10 @@ class VinxaLibraryWidget(QWidget):
         self._meta_lbl.setStyleSheet("color: #6E6F6A; font-size: 11.5px;")
         right_lay.addWidget(self._meta_lbl)
 
-        # Clean Actions Toolbar (Row 2: Summary, PDF, WhatsApp, Copy, Export, CRM)
+        # Clean Actions Toolbar (Row 2: MOM, PDF, WhatsApp, Share QR, Copy, Export, CRM)
         actions_row = QHBoxLayout()
         actions_row.setSpacing(6)
-        self._summary_btn = QPushButton("Summary")
+        self._summary_btn = QPushButton("Generate MOM")
         self._summary_btn.clicked.connect(self._generate_summary)
         self._pdf_btn = QPushButton("Export PDF…")
         self._pdf_btn.setStyleSheet(
@@ -183,11 +183,18 @@ class VinxaLibraryWidget(QWidget):
             "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
         )
         self._wa_btn.clicked.connect(self._send_to_whatsapp)
+        self._qr_btn = QPushButton("Share QR…")
+        self._qr_btn.setStyleSheet(
+            "QPushButton { background-color: #1E1F1D; color: #FAF8F4; font-weight: 600; border: none; border-radius: 12px; padding: 6px 14px; }"
+            "QPushButton:hover { background-color: #323430; }"
+            "QPushButton:disabled { background-color: #EAE9E4; color: #9A9B95; }"
+        )
+        self._qr_btn.clicked.connect(self._share_qr)
         self._copy_btn = QPushButton("Copy")
         self._copy_btn.clicked.connect(self._copy_transcript)
         self._export_btn = QPushButton("Export…")
         self._export_btn.clicked.connect(self._export_transcript)
-        self._crm_btn = QPushButton("Send to CRM…")
+        self._crm_btn = QPushButton("CRM…")
         self._crm_btn.clicked.connect(self._send_to_crm)
 
         for b in (
@@ -196,6 +203,7 @@ class VinxaLibraryWidget(QWidget):
             self._summary_btn,
             self._pdf_btn,
             self._wa_btn,
+            self._qr_btn,
             self._copy_btn,
             self._export_btn,
             self._crm_btn,
@@ -206,6 +214,7 @@ class VinxaLibraryWidget(QWidget):
             self._summary_btn,
             self._pdf_btn,
             self._wa_btn,
+            self._qr_btn,
             self._copy_btn,
             self._export_btn,
             self._crm_btn,
@@ -214,7 +223,7 @@ class VinxaLibraryWidget(QWidget):
         actions_row.addStretch()
         right_lay.addLayout(actions_row)
 
-        # Playback bar with Solo toggles
+        # Playback + Meeting Type + Language Bar
         play_row = QHBoxLayout()
         self._play_btn = QPushButton("▶ Play")
         self._play_btn.setEnabled(False)
@@ -228,9 +237,29 @@ class VinxaLibraryWidget(QWidget):
 
         play_row.addWidget(QLabel("Channel:"))
         self._solo_combo = QComboBox()
-        self._solo_combo.addItems(["Both (You + Remote)", "Solo: You (L)", "Solo: Remote (R)"])
+        self._solo_combo.addItems(["Both", "You (L)", "Remote (R)"])
         self._solo_combo.currentIndexChanged.connect(self._on_solo_changed)
         play_row.addWidget(self._solo_combo)
+
+        play_row.addWidget(QLabel("Type:"))
+        from app.addons.mom_generator import LANGUAGE_OPTIONS, MEETING_TYPES
+        self._meet_type_combo = QComboBox()
+        self._meet_type_combo.addItems(MEETING_TYPES)
+        play_row.addWidget(self._meet_type_combo)
+
+        play_row.addWidget(QLabel("Lang:"))
+        self._lang_combo = QComboBox()
+        saved_lang = self.db.get_setting("stt_language", "en") or "en"
+        sel_idx = 0
+        for i, (label, code) in enumerate(LANGUAGE_OPTIONS):
+            self._lang_combo.addItem(label, code)
+            if code == saved_lang:
+                sel_idx = i
+        self._lang_combo.setCurrentIndex(sel_idx)
+        self._lang_combo.currentIndexChanged.connect(
+            lambda idx: self.db.set_setting("stt_language", self._lang_combo.itemData(idx) or "en")
+        )
+        play_row.addWidget(self._lang_combo)
         play_row.addStretch()
         right_lay.addLayout(play_row)
 
@@ -357,6 +386,7 @@ class VinxaLibraryWidget(QWidget):
             self._export_btn,
             self._pdf_btn,
             self._wa_btn,
+            self._qr_btn,
             self._delete_btn,
         ):
             b.setEnabled(True)
@@ -464,31 +494,19 @@ class VinxaLibraryWidget(QWidget):
     def _generate_summary(self):
         if not self._current_session:
             return
-        segs = self._current_session.get("segments", [])
+        from app.addons.mom_generator import generate_mom
         api_key = self.db.get_setting("gnani_api_key", "") or ""
-        use_evon = (
-            not self.network_guard.offline_mode
-            and self.db.get_setting("gnani_llm_enabled", "0") == "1"
-            and bool(api_key)
+        use_evon = self.db.get_setting("gnani_llm_enabled", "0") == "1"
+        mtype = self._meet_type_combo.currentText()
+        md = generate_mom(
+            self._current_session,
+            meeting_type=mtype,
+            api_key=api_key,
+            guard=self.network_guard,
+            use_cloud=use_evon,
         )
-        if use_evon:
-            try:
-                from app.addons.gnani_provider import summarize_with_evon
-                transcript_txt = "\n".join(
-                    f"{'You' if s['speaker']=='you' else 'Remote'}: {s['text']}"
-                    for s in segs
-                )
-                md = summarize_with_evon(transcript_txt, api_key, self.network_guard)
-                self.db.update_session_summary(self._current_session_id, md)
-                self._summary_box.setPlainText(md)
-                self._summary_box.show()
-                return
-            except Exception as e:
-                logger.warning("Gnani Evon summary failed, falling back to local: %s", e)
-
-        summary = extract_rule_based_summary(segs)
-        md = format_summary_markdown(summary)
         self.db.update_session_summary(self._current_session_id, md)
+        self._current_session["summary"] = md
         self._summary_box.setPlainText(md)
         self._summary_box.show()
 
@@ -599,13 +617,13 @@ class VinxaLibraryWidget(QWidget):
     def _export_pdf_to_path(self, path: str):
         if not self._current_session:
             return
-        # Ensure we have an up-to-date summary (Evon v3.5 if enabled & online, else local)
-        if not self._current_session.get("summary"):
-            self._generate_summary()
-            self._current_session = self.db.get_session(self._current_session_id) or self._current_session
+        self._generate_summary()
         summary_md = self._current_session.get("summary") or ""
+        mtype = self._meet_type_combo.currentText()
         from app.ui.pdf_exporter import export_session_pdf
-        out = export_session_pdf(self._current_session, summary_md, path)
+        out = export_session_pdf(
+            self._current_session, summary_md, path, meeting_type=mtype
+        )
         reply = QMessageBox.information(
             self,
             "PDF Exported",
@@ -692,6 +710,71 @@ class VinxaLibraryWidget(QWidget):
                     dlg.accept()
 
         send_b.clicked.connect(_do_send)
+        dlg.exec()
+
+    def _share_qr(self):
+        if not self._current_session:
+            return
+        from PyQt6.QtGui import QPixmap
+        from PyQt6.QtWidgets import QApplication, QDialog
+        from app.addons.qr_share import LocalShareServer, make_qr_png_bytes
+        from app.db.database import get_vinxa_data_dir
+        from app.ui.pdf_exporter import export_session_pdf
+
+        self._generate_summary()
+        mom_md = self._current_session.get("summary") or ""
+        mtype = self._meet_type_combo.currentText()
+
+        share_dir = get_vinxa_data_dir() / "shared"
+        share_dir.mkdir(parents=True, exist_ok=True)
+        pdf_path = share_dir / f"{self._current_session['id']}.pdf"
+        export_session_pdf(self._current_session, mom_md, pdf_path, meeting_type=mtype)
+
+        if not hasattr(self, "_share_server") or self._share_server is None:
+            self._share_server = LocalShareServer()
+        url = self._share_server.publish_session(self._current_session, mom_md, pdf_path)
+        qr_bytes = make_qr_png_bytes(url)
+
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Share Meeting QR (Transcript + Summarized PDF)")
+        dlg.setMinimumWidth(380)
+        lay = QVBoxLayout(dlg)
+
+        info = QLabel(
+            "Share this QR in your meeting. Anyone on the same Wi-Fi/hotspot\n"
+            "can scan it to view the transcript & download the summarized PDF:"
+        )
+        info.setWordWrap(True)
+        lay.addWidget(info)
+
+        pix = QPixmap()
+        pix.loadFromData(qr_bytes, "PNG")
+        qr_lbl = QLabel()
+        qr_lbl.setPixmap(pix.scaled(240, 240, Qt.AspectRatioMode.KeepAspectRatio))
+        qr_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lay.addWidget(qr_lbl)
+
+        url_edit = QLineEdit(url)
+        url_edit.setReadOnly(True)
+        lay.addWidget(url_edit)
+
+        row = QHBoxLayout()
+        copy_b = QPushButton("Copy Link")
+        copy_b.clicked.connect(lambda: QApplication.clipboard().setText(url))
+        save_b = QPushButton("Save QR PNG…")
+        def _save_qr():
+            p, _ = QFileDialog.getSaveFileName(dlg, "Save QR Code", "meeting-qr.png", "PNG (*.png)")
+            if p:
+                Path(p).write_bytes(qr_bytes)
+        save_b.clicked.connect(_save_qr)
+        close_b = QPushButton("Close")
+        close_b.clicked.connect(dlg.accept)
+        row.addWidget(copy_b)
+        row.addWidget(save_b)
+        row.addStretch()
+        row.addWidget(close_b)
+        lay.addLayout(row)
+
         dlg.exec()
 
     def _delete_current(self):

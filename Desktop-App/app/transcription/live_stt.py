@@ -182,9 +182,10 @@ class LiveSttWorker(QObject):
         if now - self._last_final_time.get(chunk.channel, 0.0) > 30.0:
             self._prompts[chunk.channel] = ""
 
+        lang_arg = None if (not self.language or self.language == "auto") else self.language
         segments, _ = model.transcribe(
             chunk.pcm,
-            language=self.language or "en",
+            language=lang_arg,
             temperature=0.0,
             beam_size=5,
             suppress_blank=True,

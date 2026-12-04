@@ -44,7 +44,12 @@ def _summary_md_to_html(summary_md: str) -> str:
     return "".join(lines_html) or "<p>No summary available.</p>"
 
 
-def export_session_pdf(session: dict, summary_md: str, out_path: Path | str) -> Path:
+def export_session_pdf(
+    session: dict,
+    summary_md: str,
+    out_path: Path | str,
+    meeting_type: str = "Corporate Meet",
+) -> Path:
     """Render a meeting session's summary and full transcript to an A4 PDF file."""
     target = Path(out_path)
     if target.suffix.lower() != ".pdf":
@@ -90,6 +95,7 @@ def export_session_pdf(session: dict, summary_md: str, out_path: Path | str) -> 
       <div style="border-bottom: 2px solid #1E1F1D; padding-bottom: 8px; margin-bottom: 14px;">
         <h1 style="margin: 0; font-size: 18pt; color: #1E1F1D;">{title}</h1>
         <div style="color: #6E6F6A; font-size: 9.5pt; margin-top: 4px;">
+          <b>Type:</b> {escape(meeting_type)} &nbsp;|&nbsp;
           <b>Date:</b> {dt_str} &nbsp;|&nbsp;
           <b>Duration:</b> {dur_str} &nbsp;|&nbsp;
           <b>Model:</b> {model_str} &nbsp;|&nbsp;
@@ -99,7 +105,7 @@ def export_session_pdf(session: dict, summary_md: str, out_path: Path | str) -> 
       </div>
 
       <div style="background-color: #F4F3EF; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;">
-        <h2 style="margin: 0 0 6px 0; font-size: 13pt; color: #1E1F1D;">Meeting Summary</h2>
+        <h2 style="margin: 0 0 6px 0; font-size: 13pt; color: #1E1F1D;">Minutes of Meeting (MOM) &amp; Summary</h2>
         {summary_html}
       </div>
 
