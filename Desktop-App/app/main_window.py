@@ -205,12 +205,13 @@ class MainWindow(QMainWindow):
         # Main splitter: left (controls) | right (tabs)
         splitter = QSplitter(Qt.Orientation.Horizontal)
 
-        # Left panel: controls at top, sources collapsible, recordings below
+        # Left panel: thin navbar with start/stop/pause/resume, meters, sources & recordings
         left_panel = QWidget()
         left_panel.setObjectName("leftPanel")
-        left_panel.setFixedWidth(400)
+        left_panel.setFixedWidth(250)
         left_layout = QVBoxLayout(left_panel)
-        left_layout.setContentsMargins(8, 8, 8, 8)
+        left_layout.setContentsMargins(6, 6, 6, 6)
+        left_layout.setSpacing(6)
 
         # Recording controls (buttons row + timer/meters row)
         self.recording_controls = RecordingControls()
@@ -305,7 +306,7 @@ class MainWindow(QMainWindow):
         right_layout.addWidget(self.tabs)
         splitter.addWidget(right_panel)
 
-        splitter.setSizes([400, 860])
+        splitter.setSizes([250, 1010])
         main_layout.addWidget(splitter)
 
     def _update_left_panel_stretch(self, *_):
