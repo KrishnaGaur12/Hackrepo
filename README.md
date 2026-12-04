@@ -17,6 +17,16 @@ Record any call on Zoom, Microsoft Teams, Google Meet, or any browser app with d
 
 ---
 
+## Screenshots
+
+### Desktop App Workspace
+![VaartaNotes Desktop App](ss/desktop-app-ui.png)
+
+### Web Showcase & Direct Download
+![VaartaNotes Web Landing](ss/website-landing-ui.jpg)
+
+---
+
 ## Why VaartaNotes?
 
 | Challenge with Cloud Note-Takers | How VaartaNotes Solves It |
