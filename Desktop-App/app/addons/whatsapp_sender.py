@@ -1,4 +1,4 @@
-"""Direct WhatsApp sharing for Vinxa Desktop (Desktop deep link + WhatsApp Web)."""
+"""Direct WhatsApp sharing for Vinxa Desktop (WhatsApp Web / Desktop via wa.me)."""
 import re
 import urllib.parse
 import webbrowser
@@ -29,10 +29,9 @@ def format_whatsapp_message(session: dict, summary_md: str = "", include_transcr
     return "\n".join(parts)
 
 
-def build_whatsapp_url(phone: str, message: str, prefer_desktop: bool = True) -> str:
-    """Build a whatsapp:// or https://wa.me/ URL with URL-encoded text (capped for URL safety)."""
+def build_whatsapp_url(phone: str, message: str, prefer_desktop: bool = False) -> str:
+    """Build a https://wa.me/ or whatsapp:// URL with URL-encoded text."""
     digits = normalize_phone(phone)
-    # Keep URL under ~3500 chars so Windows ShellExecute / browsers never truncate
     encoded = urllib.parse.quote(message[:1800], safe="")
     if prefer_desktop:
         if digits:
@@ -43,19 +42,12 @@ def build_whatsapp_url(phone: str, message: str, prefer_desktop: bool = True) ->
     return f"https://wa.me/?text={encoded}"
 
 
-def open_whatsapp_chat(phone: str, message: str, guard: NetworkGuard) -> str:
-    """Launch WhatsApp Desktop/Web to send message, gated by NetworkGuard."""
-    if guard.offline_mode:
+def open_whatsapp_chat(phone: str, message: str, guard: NetworkGuard, allow_override: bool = False) -> str:
+    """Open WhatsApp Web/Desktop to send message, gated by NetworkGuard unless confirmed."""
+    if guard.offline_mode and not allow_override:
         raise OfflineBlockedError(
-            "Offline Mode is ON. Disable Offline Mode in Privacy/Tray to send via WhatsApp."
+            "Offline Mode is ON. Confirm or disable Offline Mode to open WhatsApp."
         )
-    # Try WhatsApp Desktop URI first, then wa.me web link
-    desktop_url = build_whatsapp_url(phone, message, prefer_desktop=True)
     web_url = build_whatsapp_url(phone, message, prefer_desktop=False)
-    try:
-        import os
-        os.startfile(desktop_url)  # type: ignore[attr-defined]
-        return desktop_url
-    except Exception:
-        webbrowser.open(web_url)
-        return web_url
+    webbrowser.open(web_url)
+    return web_url

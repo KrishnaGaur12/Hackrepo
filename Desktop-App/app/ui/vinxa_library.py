@@ -155,13 +155,13 @@ class VinxaLibraryWidget(QWidget):
         self._export_btn = QPushButton("Export…")
         self._export_btn.clicked.connect(self._export_transcript)
         self._pdf_btn = QPushButton("Export PDF…")
-        self._pdf_btn.setStyleSheet("background-color: #1e3a5f; color: #89b4fa; font-weight: bold;")
+        self._pdf_btn.setStyleSheet("background-color: #D8CCF8; color: #1A1A1A; font-weight: 600; border: none;")
         self._pdf_btn.clicked.connect(self._export_pdf)
         self._wa_btn = QPushButton("WhatsApp…")
-        self._wa_btn.setStyleSheet("background-color: #1e3a2f; color: #a6e3a1; font-weight: bold;")
+        self._wa_btn.setStyleSheet("background-color: #123524; color: #8EEB6B; font-weight: 600; border: none;")
         self._wa_btn.clicked.connect(self._send_to_whatsapp)
         self._delete_btn = QPushButton("Delete")
-        self._delete_btn.setStyleSheet("background-color: #452632; color: #f38ba8;")
+        self._delete_btn.setStyleSheet("background-color: #FFE4DE; color: #C43B1F; border: 1px solid rgba(255,108,76,0.3);")
         self._delete_btn.clicked.connect(self._delete_current)
 
         for b in (
@@ -636,16 +636,21 @@ class VinxaLibraryWidget(QWidget):
             msg = preview.toPlainText().strip()
             QApplication.clipboard().setText(msg)
             try:
-                open_whatsapp_chat(phone, msg, self.network_guard)
+                open_whatsapp_chat(phone, msg, self.network_guard, allow_override=False)
                 dlg.accept()
             except OfflineBlockedError:
-                QMessageBox.warning(
+                ans = QMessageBox.question(
                     dlg,
                     "Offline Mode is ON",
-                    "Offline Mode blocks external apps/links.\n\n"
-                    "The message has been copied to your clipboard—turn Offline Mode OFF "
-                    "in Privacy/Tray to open WhatsApp directly.",
+                    "Offline Mode is currently ON.\n\n"
+                    "The message has been copied to your clipboard. "
+                    "Do you want to open WhatsApp in your browser anyway?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.Yes,
                 )
+                if ans == QMessageBox.StandardButton.Yes:
+                    open_whatsapp_chat(phone, msg, self.network_guard, allow_override=True)
+                    dlg.accept()
 
         send_b.clicked.connect(_do_send)
         dlg.exec()

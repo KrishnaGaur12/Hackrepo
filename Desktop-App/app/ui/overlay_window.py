@@ -146,33 +146,33 @@ class OverlayWindow(QWidget):
         self.setStyleSheet(
             """
             QWidget#OverlayRoot {
-                background-color: rgba(24, 24, 37, 238);
-                border: 1px solid #45475a;
-                border-radius: 10px;
-                color: #cdd6f4;
+                background-color: rgba(30, 31, 29, 242);
+                border: 1px solid #3A3B37;
+                border-radius: 16px;
+                color: #FAF8F4;
             }
             QFrame#OverlayHeader {
-                background-color: #11111b;
-                border-top-left-radius: 10px;
-                border-top-right-radius: 10px;
-                border-bottom: 1px solid #313244;
+                background-color: #161615;
+                border-top-left-radius: 16px;
+                border-top-right-radius: 16px;
+                border-bottom: 1px solid #2C2D2A;
             }
             QPushButton {
-                background-color: #313244;
-                color: #cdd6f4;
+                background-color: #2D2E2B;
+                color: #FAF8F4;
                 border: none;
-                border-radius: 4px;
+                border-radius: 8px;
                 padding: 3px 7px;
                 font-size: 11px;
             }
-            QPushButton:hover { background-color: #45475a; }
+            QPushButton:hover { background-color: #3E403B; }
             QProgressBar {
-                background-color: #313244;
+                background-color: #2D2E2B;
                 border: none;
-                border-radius: 2px;
+                border-radius: 3px;
                 max-height: 6px;
             }
-            QProgressBar::chunk { background-color: #89b4fa; border-radius: 2px; }
+            QProgressBar::chunk { background-color: #8EEB6B; border-radius: 3px; }
             """
         )
         root = QVBoxLayout(self)
