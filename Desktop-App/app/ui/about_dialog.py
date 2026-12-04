@@ -22,7 +22,7 @@ class AboutDialog(QDialog):
         layout.setSpacing(12)
 
         title = QLabel("Vinxa Desktop")
-        title.setStyleSheet("font-size: 24px; font-weight: bold; color: #cdd6f4;")
+        title.setStyleSheet("font-family: 'EB Garamond', 'Georgia', serif; font-size: 24px; font-weight: bold; color: #1E1F1D;")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
@@ -35,7 +35,7 @@ class AboutDialog(QDialog):
             "Every call, every app, one transcript.\n"
             "Local dual-channel recording, live transcription, and FTS5 search for Windows."
         )
-        desc.setStyleSheet("font-size: 12px; color: #bac2de;")
+        desc.setStyleSheet("font-size: 12px; color: #6E6F6A;")
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc.setWordWrap(True)
         layout.addWidget(desc)

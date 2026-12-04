@@ -51,7 +51,7 @@ class RecPillWindow(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.setFixedHeight(28)
         self.setStyleSheet(
-            "QWidget { background: #181825; color: #f38ba8; border: 1px solid #f38ba8; "
+            "QWidget { background: #1E1F1D; color: #FF6C4C; border: 1.5px solid #FF6C4C; "
             "border-radius: 14px; font-weight: bold; font-size: 12px; }"
         )
         lay = QHBoxLayout(self)
@@ -71,13 +71,13 @@ class RecPillWindow(QWidget):
         if state == RecordingState.PAUSED:
             self._label.setText(f"⏸ PAUSED {_fmt_hhmmss(elapsed_s)}  (expand)")
             self.setStyleSheet(
-                "QWidget { background: #181825; color: #f9e2af; border: 1px solid #f9e2af; "
+                "QWidget { background: #1E1F1D; color: #D8CCF8; border: 1.5px solid #D8CCF8; "
                 "border-radius: 14px; font-weight: bold; font-size: 12px; }"
             )
         else:
             self._label.setText(f"● REC {_fmt_hhmmss(elapsed_s)}  (expand)")
             self.setStyleSheet(
-                "QWidget { background: #181825; color: #f38ba8; border: 1px solid #f38ba8; "
+                "QWidget { background: #1E1F1D; color: #FF6C4C; border: 1.5px solid #FF6C4C; "
                 "border-radius: 14px; font-weight: bold; font-size: 12px; }"
             )
         self.adjustSize()
@@ -146,19 +146,19 @@ class OverlayWindow(QWidget):
         self.setStyleSheet(
             """
             QWidget#OverlayRoot {
-                background-color: rgba(30, 31, 29, 242);
-                border: 1px solid #3A3B37;
+                background-color: #FAF8F4;
+                border: 1px solid #1E1F1D;
                 border-radius: 16px;
-                color: #FAF8F4;
+                color: #1A1A1A;
             }
             QFrame#OverlayHeader {
-                background-color: #161615;
-                border-top-left-radius: 16px;
-                border-top-right-radius: 16px;
-                border-bottom: 1px solid #2C2D2A;
+                background-color: #1E1F1D;
+                border-top-left-radius: 15px;
+                border-top-right-radius: 15px;
+                border-bottom: 1px solid #2E302C;
             }
             QPushButton {
-                background-color: #2D2E2B;
+                background-color: #2E302C;
                 color: #FAF8F4;
                 border: none;
                 border-radius: 8px;
@@ -167,7 +167,7 @@ class OverlayWindow(QWidget):
             }
             QPushButton:hover { background-color: #3E403B; }
             QProgressBar {
-                background-color: #2D2E2B;
+                background-color: #2E302C;
                 border: none;
                 border-radius: 3px;
                 max-height: 6px;
@@ -196,13 +196,13 @@ class OverlayWindow(QWidget):
         h_lay.setSpacing(6)
 
         self._rec_label = QLabel("○ IDLE 00:00:00")
-        self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #a6adc8;")
+        self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #DCDCD6;")
         h_lay.addWidget(self._rec_label)
 
         self._offline_badge = QLabel("🔒 Offline")
         self._offline_badge.setStyleSheet(
-            "background: #1e3a2f; color: #a6e3a1; border-radius: 4px; "
-            "padding: 2px 6px; font-size: 10px; font-weight: bold;"
+            "background: #123524; color: #8EEB6B; border-radius: 8px; "
+            "padding: 2px 7px; font-size: 10px; font-weight: bold;"
         )
         h_lay.addWidget(self._offline_badge)
 
@@ -231,7 +231,7 @@ class OverlayWindow(QWidget):
 
         self._stop_btn = QPushButton("■")
         self._stop_btn.setToolTip("Stop & Save (Ctrl+Alt+S)")
-        self._stop_btn.setStyleSheet("QPushButton { background: #452632; color: #f38ba8; }")
+        self._stop_btn.setStyleSheet("QPushButton { background: #FF6C4C; color: #FFFFFF; font-weight: bold; }")
         self._stop_btn.clicked.connect(self.stop_requested)
         h_lay.addWidget(self._stop_btn)
 
@@ -268,25 +268,27 @@ class OverlayWindow(QWidget):
         # --- Consent Banner (non-blocking) ---
         self._consent_bar = QFrame()
         self._consent_bar.setStyleSheet(
-            "background: #2a2438; border-bottom: 1px solid #45475a; padding: 4px;"
+            "background: #F4F3EF; border-bottom: 1px solid #DCDCD6; padding: 4px;"
         )
         c_lay = QHBoxLayout(self._consent_bar)
         c_lay.setContentsMargins(8, 4, 8, 4)
         c_lbl = QLabel("Tell participants you're recording.")
-        c_lbl.setStyleSheet("font-size: 11px; color: #f9e2af; font-weight: bold;")
+        c_lbl.setStyleSheet("font-size: 11px; color: #1A1A1A; font-weight: bold;")
         c_lay.addWidget(c_lbl)
         c_lay.addStretch()
 
         btn_copy = QPushButton("Copy script")
+        btn_copy.setStyleSheet("background: #D8CCF8; color: #1A1A1A; font-weight: 600;")
         btn_copy.clicked.connect(self._on_copy_consent_script)
         c_lay.addWidget(btn_copy)
 
         btn_ack = QPushButton("Informed")
-        btn_ack.setStyleSheet("background: #1e3a2f; color: #a6e3a1;")
+        btn_ack.setStyleSheet("background: #123524; color: #8EEB6B; font-weight: 600;")
         btn_ack.clicked.connect(lambda: self._ack_consent("banner_ack"))
         c_lay.addWidget(btn_ack)
 
         btn_skip = QPushButton("Skip")
+        btn_skip.setStyleSheet("background: #DCDCD6; color: #1A1A1A;")
         btn_skip.clicked.connect(lambda: self._ack_consent("skipped"))
         c_lay.addWidget(btn_skip)
 
@@ -295,15 +297,15 @@ class OverlayWindow(QWidget):
 
         # --- Non-modal Toast Banner ---
         self._toast_bar = QFrame()
-        self._toast_bar.setStyleSheet("background: #1e1e2e; padding: 3px 8px;")
+        self._toast_bar.setStyleSheet("background: #1E1F1D; padding: 3px 8px;")
         t_lay = QHBoxLayout(self._toast_bar)
         t_lay.setContentsMargins(8, 2, 8, 2)
         self._toast_label = QLabel("")
-        self._toast_label.setStyleSheet("font-size: 11px; color: #89b4fa;")
+        self._toast_label.setStyleSheet("font-size: 11px; color: #FAF8F4;")
         t_lay.addWidget(self._toast_label)
         t_lay.addStretch()
         self._toast_record_btn = QPushButton("Record")
-        self._toast_record_btn.setStyleSheet("background: #a6e3a1; color: #11111b; font-weight: bold;")
+        self._toast_record_btn.setStyleSheet("background: #8EEB6B; color: #1E1F1D; font-weight: bold;")
         self._toast_record_btn.clicked.connect(self._on_auto_detect_record)
         self._toast_record_btn.hide()
         t_lay.addWidget(self._toast_record_btn)
@@ -328,7 +330,7 @@ class OverlayWindow(QWidget):
         # Jump to live pill
         self._jump_btn = QPushButton("↓ Jump to live")
         self._jump_btn.setStyleSheet(
-            "background: #89b4fa; color: #11111b; font-weight: bold; border-radius: 10px; padding: 3px 10px;"
+            "background: #1E1F1D; color: #FAF8F4; font-weight: bold; border-radius: 12px; padding: 4px 12px;"
         )
         self._jump_btn.clicked.connect(self._jump_to_live)
         self._jump_btn.hide()
@@ -336,7 +338,7 @@ class OverlayWindow(QWidget):
 
         # --- Footer status ---
         self._footer_label = QLabel("Ready — press Ctrl+Alt+R to record")
-        self._footer_label.setStyleSheet("font-size: 11px; color: #a6adc8; padding: 0 10px;")
+        self._footer_label.setStyleSheet("font-size: 11px; color: #6E6F6A; padding: 0 10px;")
         main_lay.addWidget(self._footer_label)
 
     # --- Dragging via header ---
@@ -364,14 +366,14 @@ class OverlayWindow(QWidget):
         if offline:
             self._offline_badge.setText("🔒 Offline")
             self._offline_badge.setStyleSheet(
-                "background: #1e3a2f; color: #a6e3a1; border-radius: 4px; "
-                "padding: 2px 6px; font-size: 10px; font-weight: bold;"
+                "background: #123524; color: #8EEB6B; border-radius: 8px; "
+                "padding: 2px 7px; font-size: 10px; font-weight: bold;"
             )
         else:
             self._offline_badge.setText("🌐 Online")
             self._offline_badge.setStyleSheet(
-                "background: #3a2f1e; color: #f9e2af; border-radius: 4px; "
-                "padding: 2px 6px; font-size: 10px; font-weight: bold;"
+                "background: #3A2E1A; color: #E8F838; border-radius: 8px; "
+                "padding: 2px 7px; font-size: 10px; font-weight: bold;"
             )
 
     def set_recording_state(self, state: RecordingState, elapsed_s: float = 0.0):
@@ -381,19 +383,19 @@ class OverlayWindow(QWidget):
                 self._pulse_timer.start()
             dot = "●" if self._pulse_on else "○"
             self._rec_label.setText(f"{dot} REC {_fmt_hhmmss(elapsed_s)}")
-            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #f38ba8;")
+            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #FF6C4C;")
             self._pause_btn.setText("⏸")
             self._footer_label.setText("Listening…")
         elif state == RecordingState.PAUSED:
             self._pulse_timer.stop()
             self._rec_label.setText(f"⏸ PAUSED {_fmt_hhmmss(elapsed_s)}")
-            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #f9e2af;")
+            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #D8CCF8;")
             self._pause_btn.setText("▶")
             self._footer_label.setText("Paused — mic released")
         else:
             self._pulse_timer.stop()
             self._rec_label.setText("○ IDLE 00:00:00")
-            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #a6adc8;")
+            self._rec_label.setStyleSheet("font-weight: bold; font-size: 12px; color: #DCDCD6;")
             self._pause_btn.setText("⏸")
             self._footer_label.setText("Ready — press Ctrl+Alt+R to record")
 
@@ -459,11 +461,11 @@ class OverlayWindow(QWidget):
     def add_partial(self, channel: str, utt_id: int, t_start_ms: int, text: str):
         key = (channel, utt_id)
         label_name = "You" if channel == "you" else "Remote"
-        color = "#89b4fa" if channel == "you" else "#94e2d5"
+        color = "#123524" if channel == "you" else "#6E6F6A"
         html = (
             f"<span style='color:{color};font-weight:bold;'>{label_name}</span> "
-            f"<span style='color:#6c7086;font-size:11px;'>{_fmt_mmss(t_start_ms)}</span> "
-            f"<span style='color:#a6adc8;font-style:italic;'>{text}</span>"
+            f"<span style='color:#7A7B77;font-size:11px;font-family:Consolas,monospace;'>{_fmt_mmss(t_start_ms)}</span> "
+            f"<span style='color:#6E6F6A;font-style:italic;'>{text}</span>"
         )
         if key in self._partial_labels:
             lbl = self._partial_labels[key]
@@ -489,13 +491,13 @@ class OverlayWindow(QWidget):
 
         is_bookmark = "★ bookmark" in text
         label_name = "You" if channel == "you" else "Remote"
-        color = "#f9e2af" if is_bookmark else ("#89b4fa" if channel == "you" else "#94e2d5")
-        overlap_tag = " <span style='color:#fab387;'>⇄</span>" if overlap else ""
+        color = "#FF6C4C" if is_bookmark else ("#123524" if channel == "you" else "#6E6F6A")
+        overlap_tag = " <span style='color:#FF6C4C;'>⇄</span>" if overlap else ""
         html = (
             f"<span style='color:{color};font-weight:bold;'>{label_name}</span>"
             f"{overlap_tag} "
-            f"<span style='color:#6c7086;font-size:11px;'>{_fmt_mmss(t_start_ms)}</span> "
-            f"<span style='color:#cdd6f4;'>{text}</span>"
+            f"<span style='color:#7A7B77;font-size:11px;font-family:Consolas,monospace;'>{_fmt_mmss(t_start_ms)}</span> "
+            f"<span style='color:#1A1A1A;'>{text}</span>"
         )
         if key in self._partial_labels:
             lbl = self._partial_labels.pop(key)

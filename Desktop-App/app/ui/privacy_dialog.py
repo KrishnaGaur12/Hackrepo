@@ -45,7 +45,7 @@ class PrivacyDialog(QDialog):
             f"Network requests blocked: {self.guard.blocked_requests} · "
             f"Bytes sent: {self.guard.bytes_sent} · Status: {self.guard.last_probe_result}"
         )
-        self._counters_lbl.setStyleSheet("color: #a6e3a1; font-size: 12px;")
+        self._counters_lbl.setStyleSheet("color: #123524; font-size: 12px; font-weight: 600;")
         lay.addWidget(self._counters_lbl)
 
         probe_btn = QPushButton("Verify No Egress (Probe)")
@@ -79,7 +79,7 @@ class PrivacyDialog(QDialog):
         lay.addLayout(dir_row)
 
         del_btn = QPushButton("Delete ALL Data…")
-        del_btn.setStyleSheet("background-color: #452632; color: #f38ba8; font-weight: bold;")
+        del_btn.setStyleSheet("background-color: #FFE4DE; color: #C43B1F; font-weight: bold; border: 1px solid rgba(255,108,76,0.3);")
         del_btn.clicked.connect(self._delete_all)
         lay.addWidget(del_btn)
 
