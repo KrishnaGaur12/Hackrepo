@@ -17,19 +17,21 @@ QDialog, QMessageBox {
     color: #1A1A1A;
 }
 
-/* Dark-Bezel Header / Menu Bar */
+/* Thin Dark-Bezel Header / Menu Bar */
 QMenuBar {
     background-color: #1E1F1D;
     color: #FAF8F4;
     border-bottom: 1px solid #2E302C;
-    padding: 4px 10px;
+    padding: 1px 6px;
+    font-size: 9pt;
+    max-height: 24px;
 }
 
 QMenuBar::item {
     background-color: transparent;
     color: #FAF8F4;
-    padding: 4px 10px;
-    border-radius: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
 }
 
 QMenuBar::item:selected {
@@ -143,10 +145,11 @@ QPushButton#recordButton {
     background-color: #FF6C4C;
     color: #FFFFFF;
     font-weight: 700;
+    font-size: 9pt;
     border: none;
-    border-radius: 16px;
-    padding: 6px 16px;
-    min-height: 28px;
+    border-radius: 12px;
+    padding: 3px 7px;
+    min-height: 22px;
 }
 
 QPushButton#recordButton:hover {
@@ -162,10 +165,11 @@ QPushButton#stopButton {
     background-color: #1E1F1D;
     color: #FAF8F4;
     font-weight: 600;
+    font-size: 9pt;
     border: none;
-    border-radius: 16px;
-    padding: 6px 16px;
-    min-height: 28px;
+    border-radius: 12px;
+    padding: 3px 7px;
+    min-height: 22px;
 }
 
 QPushButton#stopButton:hover {
@@ -181,10 +185,11 @@ QPushButton#pauseButton {
     background-color: #D8CCF8;
     color: #1A1A1A;
     font-weight: 600;
+    font-size: 9pt;
     border: none;
-    border-radius: 16px;
-    padding: 6px 16px;
-    min-height: 28px;
+    border-radius: 12px;
+    padding: 3px 7px;
+    min-height: 22px;
 }
 
 QPushButton#pauseButton:hover {
@@ -194,6 +199,13 @@ QPushButton#pauseButton:hover {
 QPushButton#pauseButton:disabled {
     background-color: #DCDCD6;
     color: #9A9B95;
+}
+
+QPushButton#muteButton, QPushButton#testMicButton {
+    font-size: 8.5pt;
+    padding: 3px 6px;
+    border-radius: 10px;
+    min-height: 20px;
 }
 
 /* Inputs, Search & Combo Boxes */

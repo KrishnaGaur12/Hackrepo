@@ -205,13 +205,13 @@ class MainWindow(QMainWindow):
         # Main splitter: left (controls) | right (tabs)
         splitter = QSplitter(Qt.Orientation.Horizontal)
 
-        # Left panel: thin navbar with start/stop/pause/resume, meters, sources & recordings
+        # Left panel: ultra-thin navbar with start/stop/pause/resume, meters, sources & recordings
         left_panel = QWidget()
         left_panel.setObjectName("leftPanel")
-        left_panel.setFixedWidth(250)
+        left_panel.setFixedWidth(195)
         left_layout = QVBoxLayout(left_panel)
-        left_layout.setContentsMargins(6, 6, 6, 6)
-        left_layout.setSpacing(6)
+        left_layout.setContentsMargins(4, 4, 4, 4)
+        left_layout.setSpacing(4)
 
         # Recording controls (buttons row + timer/meters row)
         self.recording_controls = RecordingControls()
@@ -306,7 +306,7 @@ class MainWindow(QMainWindow):
         right_layout.addWidget(self.tabs)
         splitter.addWidget(right_panel)
 
-        splitter.setSizes([250, 1010])
+        splitter.setSizes([195, 1065])
         main_layout.addWidget(splitter)
 
     def _update_left_panel_stretch(self, *_):
@@ -327,6 +327,7 @@ class MainWindow(QMainWindow):
         self.setStatusBar(self.statusbar)
         self.status_label = QLabel("Ready")
         self.statusbar.addWidget(self.status_label)
+        self.statusbar.hide()
 
     def _connect_signals(self):
         # Recording controls
