@@ -1,7 +1,9 @@
 """About VaartaNotes dialog."""
 
 import webbrowser
+from pathlib import Path
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QLabel, QPushButton, QHBoxLayout,
 )
@@ -14,12 +16,21 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("About VaartaNotes")
-        self.setFixedSize(400, 260)
+        self.setFixedSize(400, 320)
         self._setup_ui()
 
     def _setup_ui(self):
         layout = QVBoxLayout(self)
-        layout.setSpacing(12)
+        layout.setSpacing(10)
+
+        logo_path = Path(__file__).resolve().parent.parent.parent / "resources" / "vaartanotes_logo.png"
+        if logo_path.exists():
+            logo_lbl = QLabel()
+            logo_lbl.setPixmap(
+                QPixmap(str(logo_path)).scaled(64, 64, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            )
+            logo_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            layout.addWidget(logo_lbl)
 
         title = QLabel("VaartaNotes")
         title.setStyleSheet("font-family: 'EB Garamond', 'Georgia', serif; font-size: 24px; font-weight: bold; color: #1E1F1D;")

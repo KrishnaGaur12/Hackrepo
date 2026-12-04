@@ -204,7 +204,9 @@ def main():
 
     # Set app icon
     from PyQt6.QtGui import QIcon
-    icon_path = Path(__file__).parent / "resources" / "talktrack.ico"
+    icon_path = Path(__file__).parent / "resources" / "vaartanotes.ico"
+    if not icon_path.exists():
+        icon_path = Path(__file__).parent / "resources" / "favicon.ico"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
 

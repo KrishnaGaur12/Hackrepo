@@ -71,7 +71,7 @@ def needs_shortcut(app_dir):
     import subprocess
 
     app_dir = Path(app_dir)
-    icon_path = app_dir / "resources" / "talktrack.ico"
+    icon_path = app_dir / "resources" / "vaartanotes.ico"
 
     if not icon_path.exists() or not (app_dir / "main.py").exists():
         return False
@@ -116,7 +116,7 @@ def create_shortcut(app_dir):
     import subprocess
 
     app_dir = Path(app_dir)
-    icon_path = app_dir / "resources" / "talktrack.ico"
+    icon_path = app_dir / "resources" / "vaartanotes.ico"
     lnk = shortcut_path()
     target_exe, arguments = _find_launch_target(app_dir)
 

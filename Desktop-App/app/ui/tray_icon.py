@@ -44,7 +44,8 @@ def resolve_overlay(has_success, has_error):
     return None
 
 
-_ICON_PATH = Path(__file__).parent.parent.parent / "resources" / "talktrack.ico"
+_ICON_PATH = Path(__file__).parent.parent.parent / "resources" / "vaartanotes.ico"
+_LOGO_PNG_PATH = Path(__file__).parent.parent.parent / "resources" / "vaartanotes_logo.png"
 
 _DOT_COLORS = {
     "green": QColor("#a6e3a1"),
@@ -54,37 +55,37 @@ _DOT_COLORS = {
 
 
 def make_vinxa_icon(state: RecordingState = RecordingState.IDLE, pulse_on: bool = True) -> QIcon:
-    """Render crisp 64x64 'V' icon with state badge (grey idle, red pulsing rec, amber pause)."""
+    """Render crisp 64x64 VaartaNotes logo icon with state badge (red pulsing rec, amber pause)."""
     size = 64
     canvas = QPixmap(size, size)
     canvas.fill(Qt.GlobalColor.transparent)
     painter = QPainter(canvas)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-    # Rounded dark badge background
-    bg = QColor("#313244") if state == RecordingState.IDLE else QColor("#181825")
-    border = (
-        QColor("#6c7086")
-        if state == RecordingState.IDLE
-        else (QColor("#f38ba8") if state == RecordingState.RECORDING else QColor("#f9e2af"))
-    )
-    painter.setPen(QPen(border, 3))
-    painter.setBrush(bg)
-    painter.drawRoundedRect(3, 3, size - 6, size - 6, 14, 14)
-
-    # "V" glyph
-    painter.setPen(QColor("#cdd6f4") if state != RecordingState.IDLE else QColor("#a6adc8"))
-    painter.setFont(QFont("Segoe UI", 30, QFont.Weight.Bold))
-    painter.drawText(0, 0, size, size, Qt.AlignmentFlag.AlignCenter, "V")
+    if _LOGO_PNG_PATH.exists():
+        logo_pm = QPixmap(str(_LOGO_PNG_PATH)).scaled(
+            size - 4, size - 4,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        painter.drawPixmap(2, 2, logo_pm)
+    else:
+        bg = QColor("#1E1F1D")
+        painter.setPen(QPen(QColor("#6c7086"), 3))
+        painter.setBrush(bg)
+        painter.drawRoundedRect(3, 3, size - 6, size - 6, 14, 14)
+        painter.setPen(QColor("#FAF8F4"))
+        painter.setFont(QFont("Segoe UI", 30, QFont.Weight.Bold))
+        painter.drawText(0, 0, size, size, Qt.AlignmentFlag.AlignCenter, "V")
 
     # Status indicator dot/glyph in corner
     if state == RecordingState.RECORDING and pulse_on:
         painter.setPen(QPen(QColor("#11111b"), 2))
-        painter.setBrush(QColor("#f38ba8"))
+        painter.setBrush(QColor("#FF6C4C"))
         painter.drawEllipse(size - 22, 4, 18, 18)
     elif state == RecordingState.PAUSED:
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor("#f9e2af"))
+        painter.setBrush(QColor("#D8CCF8"))
         painter.drawRect(size - 20, 6, 5, 14)
         painter.drawRect(size - 12, 6, 5, 14)
 
