@@ -1,31 +1,79 @@
+<div align="center">
+
 # Vinxa Desktop
 
-> **"Every call, every app, one transcript."**
+### *"Every call, every app, one transcript."*
 
-**Vinxa Desktop** is a Windows 10/11 desktop call recorder, live transcriber, and meeting assistant. It captures your microphone (**You**) and system/call audio (**Remote**) on separate physical channels—with **no bots joining the call** and **no per-app plugins**—and runs 100% locally by default.
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-1E1F1D?style=for-the-badge&logo=windows)](https://github.com/KrishnaGaur12/Hackrepo)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-123524?style=for-the-badge&logo=python&logoColor=8EEB6B)](https://github.com/KrishnaGaur12/Hackrepo)
+[![UI](https://img.shields.io/badge/UI-PyQt6-D8CCF8?style=for-the-badge&logo=qt&logoColor=1A1A1A)](https://github.com/KrishnaGaur12/Hackrepo)
+[![Offline](https://img.shields.io/badge/Offline%20Mode-100%25%20Local-8EEB6B?style=for-the-badge)](Desktop-App/docs/PRIVACY.md)
+[![License](https://img.shields.io/badge/License-MIT-F4F3EF?style=for-the-badge)](Desktop-App/LICENSE)
+
+**Zero bots. Zero plugins. 100% local by default.**  
+Record any call on Zoom, Microsoft Teams, Google Meet, or any browser app with deterministic **You vs. Remote** speaker labels, live floating transcription, instant FTS5 search, meeting-type MOM & PDFs, WhatsApp sharing, and scannable QR codes.
+
+</div>
 
 ---
 
-## Key Features
+## Why Vinxa Desktop?
 
-- **Works With Any Meeting App:** Zoom, Microsoft Teams, Google Meet, Webex, Discord, or browser calls.
-- **Deterministic Speaker Labels (`You` vs `Remote`):** Captures Microphone and Windows WASAPI Loopback separately so speaker labels are exact.
-- **Live Floating Always-On-Top Overlay:** Streams live partial & final transcripts with overlap (`⇄`) markers, compact/click-through modes, minimal `REC` pill, and non-blocking consent reminder.
-- **Global Hotkeys (Work in Any App):**
-  - `Ctrl+Alt+R` — Start / Stop (3-second double-press confirm)
-  - `Ctrl+Alt+P` — Pause / Resume (releases mic)
-  - `Ctrl+Alt+S` — Stop & Save immediately
-  - `Ctrl+Alt+O` — Toggle Overlay (Visible → Click-through → Hidden/Pill)
-  - `Ctrl+Alt+L` — Open Library (FTS5 Search)
-  - `Ctrl+Alt+B` — Add `★ bookmark`
-- **SQLite FTS5 Search & Stereo Playback:** Instant full-text search across past calls (`< 200 ms`), with `Both`, `You (L)`, and `Remote (R)` solo playback.
-- **Multi-Language Support:** English (`en`), Auto-Detect (Multilingual), Hindi (`hi`), Gujarati (`gu`), Marathi (`mr`), Tamil (`ta`), Telugu (`te`), Kannada (`kn`), Malayalam (`ml`), Bengali (`bn`), Punjabi (`pa`), Spanish (`es`), French (`fr`), and German (`de`).
-- **Minutes of Meeting (MOM) & PDF Export:** Generates structured MOMs tailored for **Corporate**, **Educational**, **Family**, or **General** meetings and exports A4 PDFs (**Summary + Complete Transcript**).
-- **Direct WhatsApp & QR Code Sharing:**
-  - **WhatsApp…:** Opens WhatsApp (`wa.me`) pre-filled with the meeting summary & transcript.
-  - **Share QR…:** Starts a local LAN HTTP server and generates a scannable QR code so participants on the same Wi-Fi/hotspot can view the transcript and download the summarized PDF.
-- **100% Offline Mode & Permanent Delete:** `NetworkGuard` blocks outbound traffic by default (`Bytes sent: 0`), `faster-whisper` runs locally, and **Delete** overwrites audio files with zeros (`fsync` + `unlink`) and purges the FTS5 index.
-- **Optional Cloud Add-On (Gnani Vachana):** Supports `Prisma v3.0` STT and `Evon v3.5` LLM summaries when Offline Mode is explicitly turned OFF.
+| Challenge with Cloud Note-Takers | How Vinxa Desktop Solves It |
+|---|---|
+| Joins as an awkward visible bot & needs host permission | **Invisible local capture** — records Mic + Windows WASAPI Loopback directly |
+| Sends confidential client audio to third-party servers | **100% Offline by default** — `faster-whisper` runs locally with `NetworkGuard` (`0` bytes sent) |
+| Guesses who is speaking in a mixed audio stream | **Physical two-channel separation** — Mic = `You`, Loopback = `Remote` |
+| Hard to find exact quotes weeks later | **SQLite FTS5 Search** — finds any phrase across 100+ calls in `< 200 ms` with audio seek |
+
+---
+
+## Core Features (Built & Working)
+
+- **Universal Call Capture:** Works with Zoom, Teams, Google Meet, Webex, Discord, or phone-on-speaker.
+- **Live Floating Overlay & Minimal `REC` Pill:** Focus-safe always-on-top window with live partial/final text, `⇄` crosstalk markers, compact/click-through modes, and non-blocking consent banner.
+- **Multi-Language Transcription:** Supports **English (`en`)**, **Auto-Detect (Multilingual)**, **Hindi**, **Gujarati**, **Marathi**, **Tamil**, **Telugu**, **Kannada**, **Malayalam**, **Bengali**, **Punjabi**, **Spanish**, **French**, and **German**.
+- **Minutes of Meeting (MOM) & Tailored PDFs:** Generates structured MOMs for **Corporate**, **Educational**, **Family**, or **General** meetings and exports styled A4 PDFs (**MOM + Complete Transcript**).
+- **Direct WhatsApp & LAN QR Sharing:**
+  - **WhatsApp…:** Opens WhatsApp pre-filled with the meeting summary and transcript.
+  - **Share QR…:** Spins up a local LAN server and generates a scannable QR code so participants on the same Wi-Fi/hotspot can read the transcript and download the summarized PDF.
+- **Privacy & Permanent Delete:** Non-hideable recording indicator (tray, overlay, taskbar), logged consent acknowledgements, and zero-overwrite (`fsync` + `unlink` + FTS5 `VACUUM`) deletion.
+- **Optional Cloud Add-On (Gnani Vachana):** Supports **Prisma v3.0** STT & **Evon v3.5** LLM summaries when Offline Mode is explicitly turned OFF.
+
+---
+
+## Global Hotkeys
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl + Alt + R` | Start recording / Press twice within 3 s to stop |
+| `Ctrl + Alt + P` | Pause / Resume (releases microphone while paused) |
+| `Ctrl + Alt + S` | Stop and save immediately |
+| `Ctrl + Alt + O` | Cycle overlay (Visible → Click-through → Hidden `REC` pill) |
+| `Ctrl + Alt + L` | Open Library & focus FTS5 search |
+| `Ctrl + Alt + B` | Drop a `★ bookmark` at the current timestamp |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  MIC["Microphone (You)"] --> VAD1["ChannelVadChunker (you)"]
+  SPK["WASAPI Loopback (Remote)"] --> VAD2["ChannelVadChunker (remote)"]
+  MIC --> WAV["StereoWavWriter (L=You, R=Remote)"]
+  SPK --> WAV
+  VAD1 --> STT["LiveSttWorker (faster-whisper)"]
+  VAD2 --> STT
+  STT --> DEDUPE["EchoDedupe + Hallucination Guard"]
+  DEDUPE --> DB[("SQLite + FTS5: vinxa.db")]
+  DEDUPE --> OV["Floating Overlay + Live Tab"]
+  DB --> LIB["Library (Search, MOM, PDF, WhatsApp, QR)"]
+```
+
+**Local Data Storage:**
+- Database & Settings: `%APPDATA%\Vinxa\vinxa.db` (or `Desktop-App\vinxa_data\vinxa.db`)
+- Stereo Audio (`L=You`, `R=Remote`): `%APPDATA%\Vinxa\audio\<sessionId>.wav`
 
 ---
 
@@ -39,51 +87,39 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-### Seed Demo Calls & Run Tests
+### Seed Demo Sessions, Run Tests & Verify Offline Mode
 
 ```powershell
 cd Desktop-App
 .\.venv\Scripts\python.exe scripts\seed_demo_data.py
 .\.venv\Scripts\python.exe -m pytest tests/test_vinxa_core.py tests/test_tray_icon.py tests/test_recorder.py tests/test_config.py
-```
-
-### Verify Zero Outbound Network (Offline Proof)
-
-```powershell
-cd Desktop-App
 powershell -ExecutionPolicy Bypass -File scripts\verify-offline.ps1
 ```
 
 ---
 
-## Architecture
+## Future Roadmap & Planned Features
 
-```mermaid
-flowchart LR
-  MIC["Microphone (You)"] --> VAD1["ChannelVadChunker (you)"]
-  SPK["WASAPI Loopback (Remote)"] --> VAD2["ChannelVadChunker (remote)"]
-  MIC --> WAV["StereoWavWriter (L=You, R=Remote)"]
-  SPK --> WAV
-  VAD1 --> STT["LiveSttWorker (faster-whisper base.en)"]
-  VAD2 --> STT
-  STT --> DEDUPE["EchoDedupe + Hallucination Guard"]
-  DEDUPE --> DB[("SQLite + FTS5: vinxa.db")]
-  DEDUPE --> OV["Floating Overlay + Live Tab"]
-  DB --> LIB["Library (FTS5 Search, MOM, PDF, WhatsApp, QR)"]
-```
+> Dedicated space for upcoming capabilities and stretch goals (see [`files (1)/08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md) for add-on contracts).
 
-**Local Data Storage:**
-- Database & Settings: `%APPDATA%\Vinxa\vinxa.db` (or `Desktop-App\vinxa_data\vinxa.db` fallback)
-- Stereo Audio: `%APPDATA%\Vinxa\audio\<sessionId>.wav`
+| ID | Feature | Description | Status |
+|---|---|---|---|
+| **F-01** | **Local Semantic Memory ("Ask Across All Calls")** | Vector embeddings (`sqlite-vec` / `all-MiniLM`) for natural-language Q&A across 500+ past meetings offline | Planned |
+| **F-02** | **On-Device Small LLM (`llama.cpp` / Phi-4)** | Quantized local LLM for offline executive summaries, email drafts, and action extraction | Planned |
+| **F-03** | **Hardware-Backed Encryption (`A-03`)** | Per-file AES-256-GCM audio encryption + SQLCipher DB with Windows DPAPI/TPM keys & instant crypto-erase | Planned |
+| **F-04** | **Multi-Speaker Remote Diarization** | Local ONNX speaker embeddings to separate `Remote 1`, `Remote 2`, etc. without cloud uploads | Planned |
+| **F-05** | **Live Late-Joiner Catch-Up** | One-click *"What did I miss?"* summary of the last 2–5 minutes + *"Say it in chat"* consent helper | Planned |
+| **F-06** | **Live Fact & Contradiction Alerts** | Real-time FTS5/semantic lookup during calls to surface past commitments & pricing figures | Planned |
+| **F-07** | **One-Click PII Redaction on Export** | Auto-mask phone numbers, emails, and IDs before exporting PDFs or sharing | Planned |
+| **F-08** | **Calendar Auto-Briefing & Auto-Titling** | Read Outlook/ICS events to auto-name sessions and pre-load participant names into STT vocabulary | Planned |
+| **F-09** | **Full CRM & Task Sync (`A-04`)** | Push approved Action Items directly to HubSpot, Jira, Linear, or Notion | Planned |
+| **F-10** | **macOS ScreenCaptureKit Helper** | Native `SCStream` audio capture behind the same interface for cross-platform support | Planned |
+
+*(Add new future ideas directly to the table above.)*
 
 ---
 
-## Privacy & Specifications
+## Docs & Privacy
 
-- Privacy & Consent Note: [`Desktop-App/docs/PRIVACY.md`](Desktop-App/docs/PRIVACY.md)
-- Product & Engineering Specs: [`files (1)/01-PRD.md`](files%20(1)/01-PRD.md) – [`08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md)
-
-### Known Limitations
-- Windows 10/11 only (WASAPI loopback & Win32 hotkeys).
-- Multi-speaker separation inside the `Remote` channel shares one `Remote` label.
-- File zero-overwriting cannot guarantee forensic erasure on SSDs with wear-leveling or OS Volume Shadow Copies (use BitLocker for full-disk encryption).
+- **Privacy & Consent Note:** [`Desktop-App/docs/PRIVACY.md`](Desktop-App/docs/PRIVACY.md)
+- **Specs & Architecture:** [`files (1)/01-PRD.md`](files%20(1)/01-PRD.md) – [`08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md)
