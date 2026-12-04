@@ -29,12 +29,19 @@ class PrivacyDialog(QDialog):
         self.guard = guard
         self._on_offline_changed = on_offline_changed
         self.setWindowTitle("Vinxa — Privacy & Consent")
-        self.setMinimumWidth(480)
+        self.setMinimumWidth(520)
         self._setup_ui()
 
     def _setup_ui(self):
         lay = QVBoxLayout(self)
-        lay.setSpacing(10)
+        lay.setContentsMargins(16, 16, 16, 16)
+        lay.setSpacing(12)
+
+        header_lbl = QLabel("Privacy & Consent")
+        header_lbl.setStyleSheet(
+            "font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; font-weight: 600; color: #181816;"
+        )
+        lay.addWidget(header_lbl)
 
         self._offline_chk = QCheckBox("Offline Mode ON (block all outbound network requests)")
         self._offline_chk.setChecked(self.guard.offline_mode)
@@ -79,7 +86,10 @@ class PrivacyDialog(QDialog):
         lay.addLayout(dir_row)
 
         del_btn = QPushButton("Delete ALL Data…")
-        del_btn.setStyleSheet("background-color: #FFE4DE; color: #C43B1F; font-weight: bold; border: 1px solid rgba(255,108,76,0.3);")
+        del_btn.setStyleSheet(
+            "background-color: #FCEAE6; color: #C03D22; font-weight: 600; "
+            "border: 1px solid #F2C6BC; border-radius: 8px; padding: 8px 12px;"
+        )
         del_btn.clicked.connect(self._delete_all)
         lay.addWidget(del_btn)
 
