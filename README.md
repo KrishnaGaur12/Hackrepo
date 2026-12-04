@@ -102,8 +102,13 @@ powershell -ExecutionPolicy Bypass -File scripts\verify-offline.ps1
 
 > Dedicated space for upcoming capabilities and stretch goals (see [`files (1)/08-ADDONS-AND-STRETCH-GOALS.md`](files%20(1)/08-ADDONS-AND-STRETCH-GOALS.md) for add-on contracts).
 
+> [!IMPORTANT]
+> **Flagship Future Feature — Autonomous AI Voice Twin Agent (`F-00`):**  
+> An AI meeting agent that **joins calls on your behalf** when you are unavailable or double-booked, **speaks in your own cloned voice** (e.g., via Gnani *Vachana VC v1* + *Prisma v3.0* + *Evon v3.5*), answers routine questions from your local knowledge base, and hands you a complete **MOM, summarized PDF, and transcript** when the call ends.
+
 | ID | Feature | Description | Status |
 |---|---|---|---|
+| **F-00** | **Autonomous AI Voice Twin Agent** *(Highlighted)* | Joins meetings on your behalf, listens live, and speaks in your **cloned voice** with full post-call MOM & transcript | Highlighted |
 | **F-01** | **Local Semantic Memory ("Ask Across All Calls")** | Vector embeddings (`sqlite-vec` / `all-MiniLM`) for natural-language Q&A across 500+ past meetings offline | Planned |
 | **F-02** | **On-Device Small LLM (`llama.cpp` / Phi-4)** | Quantized local LLM for offline executive summaries, email drafts, and action extraction | Planned |
 | **F-03** | **Hardware-Backed Encryption (`A-03`)** | Per-file AES-256-GCM audio encryption + SQLCipher DB with Windows DPAPI/TPM keys & instant crypto-erase | Planned |
