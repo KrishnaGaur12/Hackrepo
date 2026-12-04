@@ -218,25 +218,68 @@ def main():
     if stylesheet:
         app.setStyleSheet(stylesheet)
 
-    # Show splash screen while heavy modules load
+    # Show editorial VaartaNotes splash screen while heavy modules load
     from PyQt6.QtWidgets import QSplashScreen
-    from PyQt6.QtGui import QPixmap, QPainter, QColor, QFont
-    from PyQt6.QtCore import Qt
+    from PyQt6.QtGui import QPixmap, QPainter, QColor, QFont, QPen
+    from PyQt6.QtCore import Qt, QRect
 
-    splash_pixmap = QPixmap(340, 120)
-    splash_pixmap.fill(QColor("#1e1e2e"))
+    splash_w, splash_h = 420, 210
+    splash_pixmap = QPixmap(splash_w, splash_h)
+    splash_pixmap.fill(Qt.GlobalColor.transparent)
     painter = QPainter(splash_pixmap)
-    painter.setPen(QColor("#89b4fa"))
-    painter.setFont(QFont("Segoe UI", 18, QFont.Weight.Bold))
-    painter.drawText(splash_pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "VaartaNotes")
-    painter.setPen(QColor("#a6adc8"))
-    painter.setFont(QFont("Segoe UI", 10))
-    r = splash_pixmap.rect()
-    r.setTop(r.center().y() + 10)
-    painter.drawText(r, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop, "Loading...")
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+    # Rounded jet-black card with subtle border
+    painter.setPen(QPen(QColor("#262623"), 1.5))
+    painter.setBrush(QColor("#111110"))
+    painter.drawRoundedRect(2, 2, splash_w - 4, splash_h - 4, 20, 20)
+
+    # Top forest-green accent pill
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(QColor("#0F261C"))
+    painter.drawRoundedRect(14, 14, splash_w - 28, 4, 2, 2)
+
+    # Logo emblem
+    logo_png = Path(__file__).parent / "resources" / "vaartanotes_logo.png"
+    if logo_png.exists():
+        lm = QPixmap(str(logo_png)).scaled(
+            54, 54, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
+        )
+        painter.drawPixmap((splash_w - lm.width()) // 2, 28, lm)
+
+    # Serif Brand Title
+    painter.setPen(QColor("#FAF8F4"))
+    painter.setFont(QFont("Instrument Serif", 22, QFont.Weight.DemiBold))
+    painter.drawText(QRect(0, 88, splash_w, 36), Qt.AlignmentFlag.AlignCenter, "VaartaNotes")
+
+    # Tagline
+    painter.setPen(QColor("#9DB2A6"))
+    painter.setFont(QFont("Inter", 9))
+    painter.drawText(
+        QRect(0, 124, splash_w, 22),
+        Qt.AlignmentFlag.AlignCenter,
+        "Every call, every app, one transcript.",
+    )
+
+    # Progress track + terracotta/mint bar
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(QColor("#214536"))
+    painter.drawRoundedRect(70, 158, splash_w - 140, 5, 2.5, 2.5)
+    painter.setBrush(QColor("#D9532F"))
+    painter.drawRoundedRect(70, 158, (splash_w - 140) // 2, 5, 2.5, 2.5)
+
+    # Monospace status
+    painter.setPen(QColor("#86C5A3"))
+    painter.setFont(QFont("JetBrains Mono", 8))
+    painter.drawText(
+        QRect(0, 172, splash_w, 20),
+        Qt.AlignmentFlag.AlignCenter,
+        "Initializing local engine · Offline ready",
+    )
     painter.end()
 
-    splash = QSplashScreen(splash_pixmap)
+    splash = QSplashScreen(splash_pixmap, Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint)
+    splash.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
     splash.show()
     app.processEvents()
 
