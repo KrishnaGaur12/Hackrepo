@@ -45,6 +45,7 @@ from app.ai.chat import build_chat_context
 from app.vinxa_controller import VinxaController
 from app.ui.vinxa_library import VinxaLibraryWidget
 from app.ui.meet_agent_tab import MeetAgentTab
+from app.ui.icon_rail import AudioPopover, IconRail
 from app.ui.onboarding_dialog import OnboardingDialog
 from app.ui.privacy_dialog import PrivacyDialog
 
@@ -202,54 +203,43 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         main_layout = QHBoxLayout(central)
+        main_layout.setContentsMargins(12, 12, 12, 12)
+        main_layout.setSpacing(12)
 
-        # Main splitter: left (controls) | right (tabs)
-        splitter = QSplitter(Qt.Orientation.Horizontal)
+        # 64px Floating Jet-Black Icon Rail
+        self.icon_rail = IconRail(self)
+        self.icon_rail.brand_clicked.connect(self._toggle_audio_popover)
+        self.icon_rail.view_selected.connect(self._on_rail_view_selected)
+        main_layout.addWidget(self.icon_rail)
 
-        # Left panel: ultra-thin vertical navbar (155px) with stacked buttons
-        left_panel = QWidget()
-        left_panel.setObjectName("leftPanel")
-        left_panel.setFixedWidth(155)
-        left_layout = QVBoxLayout(left_panel)
-        left_layout.setContentsMargins(5, 6, 5, 6)
-        left_layout.setSpacing(6)
+        # Floating Audio & Recording Popover Drawer (holds existing controls with original IDs)
+        self.audio_popover = AudioPopover(self)
 
-        # Recording controls (buttons row + timer/meters row)
         self.recording_controls = RecordingControls()
-        left_layout.addWidget(self.recording_controls)
+        self.audio_popover.add_widget(self.recording_controls)
 
         self.meters_panel = MetersPanel()
         self.meters_panel.setObjectName("metersPanel")
         self.meters_panel.set_gain(self.config.get("audio", "mic_gain"))
         self.meters_panel.gain_changed.connect(self._on_gain_changed)
-        left_layout.addWidget(self.meters_panel)
+        self.audio_popover.add_widget(self.meters_panel)
 
-        # Idle-time level monitors. Off by default every launch — user
-        # enables them via the Test Mic button in recording_controls.
-        # The system monitor uses WASAPI loopback regardless of capture mode
-        # (per-app capture is heavier and not worth spinning up for preview).
         self.mic_monitor = MicMonitor(
             sample_rate=self.config.get("audio", "sample_rate"),
             level_callback=self.meters_panel.update_mic_level,
         )
-        # Second monitor for dual-mic mode. Both feed the same meter
-        # callback so the UI behaves like recording: whichever mic produced
-        # the most recent chunk drives the bar (no true sum — matches
-        # DualAudioCapture's shared _mic_level_callback semantics).
         self.mic_monitor_2 = MicMonitor(
             sample_rate=self.config.get("audio", "sample_rate"),
             level_callback=self.meters_panel.update_mic_level,
         )
-        self.system_monitor = None  # LoopbackStream, created per-test
+        self.system_monitor = None
 
-        # Waveform display (hidden until recording starts)
         self.waveform = WaveformDisplay(
             seconds=5,
             sample_rate=self.config.get("audio", "sample_rate"),
         )
-        left_layout.addWidget(self.waveform)
+        self.audio_popover.add_widget(self.waveform)
 
-        # Audio Sources & Recordings as stacked buttons in the thin sidebar
         self.source_selector = SourceSelector(config=self.config)
         self._sources_dialog = QDialog(self)
         self._sources_dialog.setWindowTitle("Audio Sources")
@@ -260,7 +250,7 @@ class MainWindow(QMainWindow):
 
         self._audio_sources_btn = QPushButton("Audio Sources…")
         self._audio_sources_btn.clicked.connect(self._sources_dialog.show)
-        left_layout.addWidget(self._audio_sources_btn)
+        self.audio_popover.add_widget(self._audio_sources_btn)
 
         recordings_dir = self.config.get("output", "directory")
         self.recordings_list = RecordingsList(recordings_dir)
@@ -272,19 +262,10 @@ class MainWindow(QMainWindow):
         rd_lay = QVBoxLayout(self._recordings_dialog)
         rd_lay.addWidget(self.recordings_list)
 
-        self._recordings_btn = QPushButton("Recordings…")
-        self._recordings_btn.clicked.connect(self._open_recordings_dialog)
-        left_layout.addWidget(self._recordings_btn)
-
-        left_layout.addStretch(1)
-        self._left_layout = left_layout
-
-        splitter.addWidget(left_panel)
-
-        # Right panel: tabs for transcript and notes
+        # Right panel: tabs for library, live transcript, meet agent, notes, etc.
         right_panel = QWidget()
         right_layout = QVBoxLayout(right_panel)
-        right_layout.setContentsMargins(8, 8, 8, 8)
+        right_layout.setContentsMargins(0, 0, 0, 0)
 
         # Recording header (above tabs)
         self.recording_header = RecordingHeader()
@@ -313,10 +294,31 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.chat_panel, "Chat")
 
         right_layout.addWidget(self.tabs)
-        splitter.addWidget(right_panel)
+        main_layout.addWidget(right_panel, stretch=1)
 
-        splitter.setSizes([155, 1105])
-        main_layout.addWidget(splitter)
+    def _toggle_audio_popover(self):
+        if self.audio_popover.isVisible():
+            self.audio_popover.hide()
+            return
+        pos = self.icon_rail.mapToGlobal(self.icon_rail.rect().topRight())
+        self.audio_popover.move(pos.x() + 10, pos.y())
+        self.audio_popover.show()
+        self.audio_popover.raise_()
+
+    def _on_rail_view_selected(self, key: str):
+        if key == "overview":
+            self.tabs.setCurrentWidget(self.vinxa_library)
+        elif key == "live":
+            self.tabs.setCurrentWidget(self.live_transcript_box)
+        elif key == "library":
+            self.tabs.setCurrentWidget(self.vinxa_library)
+            self._open_recordings_dialog()
+        elif key == "audio":
+            self._toggle_audio_popover()
+        elif key == "settings":
+            self._open_settings()
+        elif key == "addons":
+            self.tabs.setCurrentWidget(self.meet_agent_tab)
 
     def _open_recordings_dialog(self):
         self.recordings_list.refresh()
@@ -355,6 +357,7 @@ class MainWindow(QMainWindow):
         self.recorder.system_level.connect(self.waveform.append_system_audio)
         self.recorder.system_level.connect(lambda c: self.vinxa.feed_sys_audio(c))
         self.recorder.state_changed.connect(lambda s: self.vinxa.on_state_changed(s, self.recorder.get_elapsed_time()))
+        self.recorder.state_changed.connect(self.icon_rail.set_recording_state)
         self.recorder.time_updated.connect(lambda t: self.vinxa.on_time_updated(t))
 
         # Transcript
