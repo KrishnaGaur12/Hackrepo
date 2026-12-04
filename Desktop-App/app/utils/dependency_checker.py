@@ -1,4 +1,4 @@
-"""Dependency checker for Vinxa Desktop system status panel."""
+"""Dependency checker for VaartaNotes system status panel."""
 import shutil
 import subprocess
 from pathlib import Path
@@ -85,7 +85,7 @@ class DependencyChecker:
                     "interrupted install). Transcription/AI features will fail."
                 ),
                 "action": (
-                    "Close Vinxa Desktop and force-reinstall into the venv:\n"
+                    "Close VaartaNotes and force-reinstall into the venv:\n"
                     f"uv pip install --python .venv\\Scripts\\python.exe "
                     f"--force-reinstall {' '.join(damaged)}"
                 ),
@@ -125,7 +125,7 @@ class DependencyChecker:
                     "passed": False,
                     "level": "critical",
                     "message": "No microphone input devices found.",
-                    "action": "Connect a microphone or headset and restart Vinxa Desktop.",
+                    "action": "Connect a microphone or headset and restart VaartaNotes.",
                 }
         except Exception as e:
             return {
@@ -381,5 +381,5 @@ class DependencyChecker:
                     "passed": False,
                     "level": "info",
                     "message": "Not running on Windows.",
-                    "action": "Vinxa Desktop is designed for Windows. Some features may not work.",
+                    "action": "VaartaNotes is designed for Windows. Some features may not work.",
                 }

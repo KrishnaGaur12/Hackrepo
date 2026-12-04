@@ -1,4 +1,4 @@
-"""About Vinxa Desktop dialog."""
+"""About VaartaNotes dialog."""
 
 import webbrowser
 from PyQt6.QtCore import Qt
@@ -13,7 +13,7 @@ VERSION = "1.0.0"
 class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("About Vinxa Desktop")
+        self.setWindowTitle("About VaartaNotes")
         self.setFixedSize(400, 260)
         self._setup_ui()
 
@@ -21,7 +21,7 @@ class AboutDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setSpacing(12)
 
-        title = QLabel("Vinxa Desktop")
+        title = QLabel("VaartaNotes")
         title.setStyleSheet("font-family: 'EB Garamond', 'Georgia', serif; font-size: 24px; font-weight: bold; color: #1E1F1D;")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)

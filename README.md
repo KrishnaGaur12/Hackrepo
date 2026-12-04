@@ -1,6 +1,6 @@
 <div align="center">
 
-# Vinxa Desktop
+# VaartaNotes
 
 ### *"Every call, every app, one transcript."*
 
@@ -17,9 +17,9 @@ Record any call on Zoom, Microsoft Teams, Google Meet, or any browser app with d
 
 ---
 
-## Why Vinxa Desktop?
+## Why VaartaNotes?
 
-| Challenge with Cloud Note-Takers | How Vinxa Desktop Solves It |
+| Challenge with Cloud Note-Takers | How VaartaNotes Solves It |
 |---|---|
 | Joins as an awkward visible bot & needs host permission | **Invisible local capture** — records Mic + Windows WASAPI Loopback directly |
 | Sends confidential client audio to third-party servers | **100% Offline by default** — `faster-whisper` runs locally with `NetworkGuard` (`0` bytes sent) |

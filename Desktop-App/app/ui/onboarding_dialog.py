@@ -21,7 +21,7 @@ class OnboardingDialog(QDialog):
     def __init__(self, db, parent=None):
         super().__init__(parent)
         self.db = db
-        self.setWindowTitle("Welcome to Vinxa Desktop")
+        self.setWindowTitle("Welcome to VaartaNotes")
         self.setMinimumSize(540, 380)
         self.offline_enabled = True
         self.selected_model = "base.en"
@@ -53,7 +53,7 @@ class OnboardingDialog(QDialog):
         p1 = QWidget()
         l1 = QVBoxLayout(p1)
         l1.addStretch()
-        title = QLabel("Vinxa Desktop")
+        title = QLabel("VaartaNotes")
         title.setStyleSheet("font-family: 'EB Garamond', 'Georgia', serif; font-size: 26px; font-weight: bold; color: #1E1F1D;")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sub = QLabel("Every call, every app, one transcript.\n100% local on your laptop — no bots, no cloud.")

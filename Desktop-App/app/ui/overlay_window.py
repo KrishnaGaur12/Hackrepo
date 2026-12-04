@@ -105,7 +105,7 @@ class OverlayWindow(QWidget):
             | Qt.WindowType.WindowDoesNotAcceptFocus
         )
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
-        self.setWindowTitle("Vinxa Live Transcript")
+        self.setWindowTitle("VaartaNotes Live Transcript")
         self.resize(520, 300)
         self.setMinimumSize(460, 190)
 

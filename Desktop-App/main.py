@@ -15,7 +15,7 @@ try:
     _SetAppID = ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID
     _SetAppID.argtypes = [ctypes.c_wchar_p]
     _SetAppID.restype = ctypes.HRESULT
-    _SetAppID("Vinxa.Desktop.1")
+    _SetAppID("VaartaNotes.Desktop.1")
 except Exception:
     pass
 
@@ -43,7 +43,7 @@ logging.basicConfig(
     handlers=_log_handlers,
 )
 logger = logging.getLogger("vinxa")
-logger.info("Vinxa Desktop starting — Python %s on %s", sys.version, platform.platform())
+logger.info("VaartaNotes starting — Python %s on %s", sys.version, platform.platform())
 
 # Redirect stderr to log file so uncaught tracebacks are captured
 class _StderrToLog:
@@ -160,9 +160,9 @@ def _exception_handler(exc_type, exc_value, exc_tb):
     try:
         import webbrowser
         msg = QMessageBox()
-        msg.setWindowTitle("Vinxa Desktop — Unexpected Error")
+        msg.setWindowTitle("VaartaNotes — Unexpected Error")
         msg.setIcon(QMessageBox.Icon.Critical)
-        msg.setText("Vinxa Desktop encountered an unexpected error.")
+        msg.setText("VaartaNotes encountered an unexpected error.")
         msg.setInformativeText(str(exc_value))
         msg.setDetailedText(error_text)
 
@@ -191,15 +191,15 @@ def load_stylesheet():
 def main():
     # Single-instance lock (04-UI-UX-AND-TRAY-SPEC.md §2)
     try:
-        _mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "VinxaDesktopSingleInstanceMutex")
+        _mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "VaartaNotesSingleInstanceMutex")
         if ctypes.windll.kernel32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
-            logger.info("Another Vinxa Desktop instance is already running; exiting.")
+            logger.info("Another VaartaNotes instance is already running; exiting.")
             return
     except Exception:
         _mutex = None
 
     app = QApplication(sys.argv)
-    app.setApplicationName("Vinxa Desktop")
+    app.setApplicationName("VaartaNotes")
     app.setOrganizationName("Vinxa")
 
     # Set app icon
@@ -226,7 +226,7 @@ def main():
     painter = QPainter(splash_pixmap)
     painter.setPen(QColor("#89b4fa"))
     painter.setFont(QFont("Segoe UI", 18, QFont.Weight.Bold))
-    painter.drawText(splash_pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "Vinxa Desktop")
+    painter.drawText(splash_pixmap.rect(), Qt.AlignmentFlag.AlignCenter, "VaartaNotes")
     painter.setPen(QColor("#a6adc8"))
     painter.setFont(QFont("Segoe UI", 10))
     r = splash_pixmap.rect()
@@ -285,12 +285,12 @@ def main():
         hr = SHGetPropertyStoreForWindow(hwnd, ctypes.byref(IID_IPropertyStore), ctypes.byref(ppv))
         if hr == 0 and ppv.value:
             from app.utils.start_menu import _property_store_set_string
-            _property_store_set_string(ppv.value, "Vinxa.Desktop.1")
+            _property_store_set_string(ppv.value, "VaartaNotes.Desktop.1")
             logger.info("Set per-window AppUserModelID")
     except Exception as e:
         logger.debug("Could not set per-window AppUserModelID: %s", e)
 
-    logger.info("Vinxa Desktop UI ready")
+    logger.info("VaartaNotes UI ready")
     sys.exit(app.exec())
 
 

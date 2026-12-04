@@ -1,4 +1,4 @@
-"""Platform detection utilities for Vinxa Desktop."""
+"""Platform detection utilities for VaartaNotes."""
 import platform
 
 

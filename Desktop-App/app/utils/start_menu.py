@@ -17,8 +17,8 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-APP_ID = "Vinxa.Desktop.1"
-SHORTCUT_NAME = "Vinxa Desktop.lnk"
+APP_ID = "VaartaNotes.Desktop.1"
+SHORTCUT_NAME = "VaartaNotes.lnk"
 
 
 def _start_menu_dir():
@@ -128,7 +128,7 @@ $sc.TargetPath = '{target_exe}'
 $sc.Arguments = '{arguments}'
 $sc.WorkingDirectory = '{app_dir}'
 $sc.IconLocation = '{icon_path},0'
-$sc.Description = 'Vinxa Desktop - Every call, every app, one transcript'
+$sc.Description = 'VaartaNotes - Every call, every app, one transcript'
 $sc.Save()
 """
 

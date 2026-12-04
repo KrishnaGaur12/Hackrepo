@@ -11,7 +11,7 @@ from app.recording.recorder import RecordingState
 
 class TestFormatTrayTooltip(unittest.TestCase):
     def test_idle_returns_plain_name(self):
-        self.assertEqual(format_tray_tooltip(RecordingState.IDLE, 0), "Vinxa: idle (Ctrl+Alt+R to record)")
+        self.assertEqual(format_tray_tooltip(RecordingState.IDLE, 0), "VaartaNotes: idle (Ctrl+Alt+R to record)")
 
     def test_recording_shows_elapsed(self):
         self.assertEqual(
@@ -27,7 +27,7 @@ class TestFormatTrayTooltip(unittest.TestCase):
 
     def test_stopping_falls_back_to_idle_form(self):
         self.assertEqual(
-            format_tray_tooltip(RecordingState.STOPPING, 0), "Vinxa: idle (Ctrl+Alt+R to record)"
+            format_tray_tooltip(RecordingState.STOPPING, 0), "VaartaNotes: idle (Ctrl+Alt+R to record)"
         )
 
     def test_long_duration_hours(self):

@@ -75,7 +75,7 @@ class MainWindow(QMainWindow):
         self._auto_record_timer.setSingleShot(True)
         self._auto_record_timer.timeout.connect(self._on_auto_record_timer_fired)
 
-        self.setWindowTitle("Vinxa Desktop — Every call, every app, one transcript")
+        self.setWindowTitle("VaartaNotes — Every call, every app, one transcript")
         self.setMinimumSize(1000, 700)
         self.resize(1260, 800)
 
@@ -188,7 +188,7 @@ class MainWindow(QMainWindow):
 
         help_menu.addSeparator()
 
-        about_action = QAction("&About Vinxa Desktop", self)
+        about_action = QAction("&About VaartaNotes", self)
         about_action.triggered.connect(self._show_about)
         help_menu.addAction(about_action)
 
@@ -1723,7 +1723,7 @@ class MainWindow(QMainWindow):
             body = "Are you sure you want to exit?"
         reply = QMessageBox.question(
             self,
-            "Exit Vinxa Desktop?",
+            "Exit VaartaNotes?",
             body,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
             QMessageBox.StandardButton.Yes,

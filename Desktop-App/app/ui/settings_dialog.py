@@ -61,7 +61,7 @@ class SettingsDialog(QDialog):
 
         self.auto_transcribe_cb = QCheckBox("Automatically transcribe after recording")
         self.auto_transcribe_cb.setToolTip(
-            "When checked, Vinxa Desktop runs Whisper on the recording as soon\n"
+            "When checked, VaartaNotes runs Whisper on the recording as soon\n"
             "as it stops. When unchecked, transcripts must be kicked off\n"
             "manually from the Transcript tab. Auto-summary is skipped too."
         )
@@ -94,7 +94,7 @@ class SettingsDialog(QDialog):
 
         self.minimize_to_tray_cb = QCheckBox("When minimized, hide to system tray")
         self.minimize_to_tray_cb.setToolTip(
-            "Keeps Vinxa Desktop out of the taskbar when minimized.\n"
+            "Keeps VaartaNotes out of the taskbar when minimized.\n"
             "Right-click the tray icon to restore or stop recording."
         )
         recording_form.addRow(self.minimize_to_tray_cb)
@@ -648,7 +648,7 @@ class SettingsDialog(QDialog):
                 f'To enable GPU acceleration, run in your terminal:<br>'
                 f'<code>pip install torch torchaudio --index-url '
                 f'https://download.pytorch.org/whl/cu126</code><br>'
-                f'Then restart Vinxa Desktop. Until then, transcription will use CPU.</span>'
+                f'Then restart VaartaNotes. Until then, transcription will use CPU.</span>'
             )
             self.gpu_status_label.setVisible(True)
         else:

@@ -1,4 +1,4 @@
-"""System tray icon for Vinxa Desktop (04-UI-UX-AND-TRAY-SPEC.md §2)."""
+"""System tray icon for VaartaNotes (04-UI-UX-AND-TRAY-SPEC.md §2)."""
 from app.recording.recorder import RecordingState
 
 from pathlib import Path
@@ -15,7 +15,7 @@ def format_tray_tooltip(state, elapsed_seconds, offline=True):
         return f"Recording {_format_elapsed(elapsed_seconds)} · {mode}"
     if state == RecordingState.PAUSED:
         return f"Paused {_format_elapsed(elapsed_seconds)}"
-    return "Vinxa: idle (Ctrl+Alt+R to record)"
+    return "VaartaNotes: idle (Ctrl+Alt+R to record)"
 
 
 def _format_elapsed(seconds):
@@ -93,7 +93,7 @@ def make_vinxa_icon(state: RecordingState = RecordingState.IDLE, pulse_on: bool 
 
 
 class TrayIcon(QObject):
-    """System tray icon wrapper for Vinxa Desktop."""
+    """System tray icon wrapper for VaartaNotes."""
 
     show_requested = pyqtSignal()
     toggle_overlay_requested = pyqtSignal()
@@ -119,7 +119,7 @@ class TrayIcon(QObject):
         self._pulse_timer.timeout.connect(self._on_pulse)
 
         self._tray = QSystemTrayIcon(self._base_icon, parent)
-        self._tray.setToolTip("Vinxa: idle (Ctrl+Alt+R to record)")
+        self._tray.setToolTip("VaartaNotes: idle (Ctrl+Alt+R to record)")
         self._tray.activated.connect(self._on_activated)
 
         self._menu = QMenu()
@@ -159,7 +159,7 @@ class TrayIcon(QObject):
         self._action_settings.triggered.connect(self.settings_requested)
         self._menu.addAction(self._action_settings)
 
-        self._action_quit = QAction("Quit Vinxa", self._menu)
+        self._action_quit = QAction("Quit VaartaNotes", self._menu)
         self._action_quit.triggered.connect(self.quit_requested)
         self._menu.addAction(self._action_quit)
 
@@ -221,7 +221,7 @@ class TrayIcon(QObject):
     def show_hint_balloon(self):
         """One-time welcome balloon shown on first tray hide."""
         self._tray.showMessage(
-            "Vinxa is running in the tray",
+            "VaartaNotes is running in the tray",
             "Press Ctrl+Alt+R anywhere to record, or right-click the tray icon.",
             QSystemTrayIcon.MessageIcon.Information,
             4000,

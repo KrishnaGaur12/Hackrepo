@@ -128,12 +128,12 @@ class PrivacyDialog(QDialog):
     def _delete_all(self):
         text, ok = QInputDialog.getText(
             self,
-            "Delete ALL Vinxa Data",
+            "Delete ALL VaartaNotes Data",
             "Type DELETE to permanently erase all audio, transcripts, and settings:",
         )
         if ok and text.strip() == "DELETE":
             delete_all_data(self.db, get_vinxa_data_dir())
             QMessageBox.information(
-                self, "Deleted", "All Vinxa data has been permanently erased. Please restart Vinxa."
+                self, "Deleted", "All VaartaNotes data has been permanently erased. Please restart VaartaNotes."
             )
             self.accept()

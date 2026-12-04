@@ -1,4 +1,4 @@
-# Vinxa Desktop
+# VaartaNotes
 
 > **"Every call, every app, one transcript."**
 

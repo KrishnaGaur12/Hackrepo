@@ -74,7 +74,7 @@ class SystemStatusDialog(QDialog):
         header.setObjectName("sectionHeader")
         layout.addWidget(header)
 
-        desc = QLabel("Vinxa Desktop checks that all components are ready.")
+        desc = QLabel("VaartaNotes checks that all components are ready.")
         desc.setWordWrap(True)
         layout.addWidget(desc)
 
@@ -110,7 +110,7 @@ class SystemStatusDialog(QDialog):
             summary_text = f"{passed}/{total} checks passed. Optional features may be limited."
             summary_style = "color: #fab387;"
         else:
-            summary_text = f"All {total} checks passed. Vinxa Desktop is fully configured!"
+            summary_text = f"All {total} checks passed. VaartaNotes is fully configured!"
             summary_style = "color: #a6e3a1;"
 
         summary = QLabel(summary_text)
