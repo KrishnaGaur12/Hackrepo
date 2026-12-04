@@ -22,6 +22,7 @@
     },
     "files": [
       "out/**/*",
+      "!out/renderer/downloads/**/*",
       "package.json",
       "!node_modules/**/*",
       "node_modules/zod/**/*"
